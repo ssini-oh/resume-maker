@@ -7,8 +7,8 @@ export function ResumePreview() {
   const { templateType } = useResumeStore();
 
   return (
-    <div className='h-full w-full bg-slate-100 p-8 overflow-y-auto'>
-      <div className='max-w-[800px] mx-auto origin-top scale-[0.85] lg:scale-100 shadow-2xl'>
+    <div className='h-full w-full bg-slate-100 p-8 overflow-y-auto print-preview-container'>
+      <div className='max-w-[800px] mx-auto origin-top scale-[0.85] lg:scale-100 shadow-2xl print-content-wrapper'>
         {templateType === 'A' ? (
           <TemplateA />
         ) : (

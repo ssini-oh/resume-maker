@@ -6,6 +6,9 @@ export interface Project {
   role: string;
   techStack: string;
   period: string;
+  summary?: string;
+  type?: '개인' | '팀';
+  teamSize?: number;
   description: string[];
   links?: { label: string; url: string }[];
 }
@@ -38,6 +41,7 @@ export interface ResumeData {
     phone: string;
     github?: string;
     portfolio?: string;
+    profileImage?: string;
     summary: string;
   };
   techStacks: TechStack[];
@@ -151,3 +155,34 @@ export const useResumeStore = create<ResumeStore>((set) => ({
     })),
   setTemplateType: (templateType) => set({ templateType }),
 }));
+
+export const calculateCompletion = (data: ResumeData): number => {
+  let score = 0;
+  let totalWeights = 0;
+
+  // Personal Info (40%)
+  const pi = data.personalInfo;
+  const piFields = ['name', 'role', 'email', 'phone', 'summary'];
+  piFields.forEach((field) => {
+    totalWeights += 1;
+    if (pi[field as keyof typeof pi]) score += 1;
+  });
+
+  // Tech Stacks (20%)
+  totalWeights += 1;
+  if (data.techStacks.length > 0) score += 1;
+
+  // Projects (20%)
+  totalWeights += 1;
+  if (data.projects.length > 0) score += 1;
+
+  // Experience (10%)
+  totalWeights += 1;
+  if (data.workExperiences.length > 0) score += 1;
+
+  // Education (10%)
+  totalWeights += 1;
+  if (data.educations.length > 0) score += 1;
+
+  return Math.round((score / totalWeights) * 100);
+};

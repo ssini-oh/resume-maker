@@ -3,8 +3,42 @@
 @tailwind utilities;
 
 :root {
+  /* Primitives */
+  --neutral-0: #ffffff;
+  --neutral-100: #0d0e11;
+  --neutral-10: #f1f1f3;
+  --neutral-20: #e7e8eb;
+  --neutral-30: #d5d7db;
+  --neutral-40: #bdc0c7;
+  --neutral-50: #a4a7b0;
+  --neutral-60: #858893;
+  --neutral-80: #40414b;
+
+  --brand-default: #fa0030;
+  --brand-strong: #d80028;
+  --brand-subtle: #ffe0ed;
+
+  --success: #27c227;
+  --error: #f94015;
+  --warning: #ff9900;
+
+  /* Semantics */
   --background: #f9fafb;
-  --foreground: #111827;
+  --foreground: var(--neutral-100);
+
+  --text-primary: var(--neutral-100);
+  --text-secondary: var(--neutral-80);
+  --text-tertiary: var(--neutral-60);
+  --text-quaternary: var(--neutral-50);
+
+  --bg-default: var(--neutral-0);
+  --bg-subtle: var(--neutral-10);
+
+  --border-default: var(--neutral-30);
+  --border-focus: var(--brand-default);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
 
 body {
@@ -31,9 +65,5 @@ body {
 @media print {
   .no-print {
     display: none !important;
-  }
-  body {
-    background: white !important;
-    padding: 0 !important;
   }
 }

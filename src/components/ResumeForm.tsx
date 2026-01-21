@@ -1,8 +1,16 @@
 'use client';
 
-import { useResumeStore } from '@/store/useResumeStore';
-import { Plus, Trash2, ChevronDown, ChevronUp } from 'lucide-react';
-import { useState } from 'react';
+import { useResumeStore, calculateCompletion } from '@/store/useResumeStore';
+import {
+  Plus,
+  Trash2,
+  ChevronDown,
+  ChevronUp,
+  User,
+  Sparkles,
+} from 'lucide-react';
+import { useState, useMemo } from 'react';
+import ProgressBar from './ui/ProgressBar';
 
 export function ResumeForm() {
   const {
@@ -21,36 +29,119 @@ export function ResumeForm() {
     setExpandedSection(expandedSection === section ? null : section);
   };
 
+  const completion = useMemo(() => calculateCompletion(data), [data]);
+
+  const completionMessage = useMemo(() => {
+    if (completion < 30) return '기본 정보를 입력해 보세요! ✨';
+    if (completion < 60) return '좋아요! 프로젝트 경험도 적어볼까요? 💪';
+    if (completion < 90) return '거의 다 왔어요! 조금만 더 힘내세요! 🔥';
+    return '완벽합니다! 최고의 이력서예요! 🥳';
+  }, [completion]);
+
   return (
-    <div className='max-w-2xl mx-auto space-y-6 p-6 bg-white shadow-sm rounded-xl overflow-y-auto max-h-[calc(100vh-100px)]'>
+    <div className='w-full space-y-4 bg-transparent outline-none'>
+      {/* Completion Progress - Compact version */}
+      <div className='bg-white p-3 px-4 rounded-xl shadow-sm border border-[var(--border-default)] mb-2'>
+        <div className='flex items-center justify-between gap-4'>
+          <div className='flex items-center gap-2 min-w-fit'>
+            <Sparkles className='w-4 h-4 text-[var(--brand-default)]' />
+            <span className='text-xs font-bold text-[var(--text-primary)] whitespace-nowrap'>
+              완성도
+            </span>
+          </div>
+          <div className='flex-1'>
+            <ProgressBar progress={completion} compact />
+          </div>
+        </div>
+      </div>
+
       {/* Personal Info */}
-      <section className='border rounded-lg overflow-hidden'>
-        <button
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+        <div
+          className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('personal')}
-          className='w-full flex justify-between items-center p-4 bg-slate-50 font-bold text-slate-700'
         >
-          기본 정보
-          {expandedSection === 'personal' ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
+          <h2 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
+            <User className='w-5 h-5 text-blue-600' />
+            기본 정보
+          </h2>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 transition-transform ${
+              expandedSection === 'personal' ? 'rotate-180' : ''
+            }`}
+          />
+        </div>
+
         {expandedSection === 'personal' && (
-          <div className='p-4 space-y-4'>
+          <div className='space-y-4'>
+            {/* Profile Image Upload */}
+            <div className='flex flex-col items-center gap-4 py-4 border-2 border-dashed border-slate-200 rounded-xl mb-4 bg-slate-50'>
+              {data.personalInfo.profileImage ? (
+                <div className='relative group'>
+                  <img
+                    src={data.personalInfo.profileImage}
+                    alt='Profile Preview'
+                    className='w-32 h-32 object-cover rounded-xl border-4 border-white shadow-md'
+                  />
+                  <button
+                    onClick={() => updatePersonalInfo({ profileImage: '' })}
+                    className='absolute -top-2 -right-2 p-1.5 bg-red-500 text-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity'
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ) : (
+                <div className='text-center'>
+                  <input
+                    type='file'
+                    id='profile-upload'
+                    className='hidden'
+                    accept='image/*'
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                          updatePersonalInfo({
+                            profileImage: reader.result as string,
+                          });
+                        };
+                        reader.readAsDataURL(file);
+                      }
+                    }}
+                  />
+                  <label
+                    htmlFor='profile-upload'
+                    className='cursor-pointer flex flex-col items-center gap-2 hover:text-blue-600 transition-colors'
+                  >
+                    <div className='w-16 h-16 bg-white rounded-full flex items-center justify-center border-2 border-slate-100 shadow-sm'>
+                      <Plus className='w-6 h-6 text-slate-400' />
+                    </div>
+                    <span className='text-sm font-medium text-slate-500'>
+                      프로필 사진 추가 (선택)
+                    </span>
+                  </label>
+                </div>
+              )}
+            </div>
+
             <div className='grid grid-cols-2 gap-4'>
               <div className='space-y-1'>
-                <label className='text-xs font-bold text-slate-500'>이름</label>
+                <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                  이름 <span className='text-[var(--error)]'>*</span>
+                </label>
                 <input
-                  className='w-full p-2 border rounded-md'
+                  className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all'
                   value={data.personalInfo.name}
                   onChange={(e) => updatePersonalInfo({ name: e.target.value })}
                 />
               </div>
               <div className='space-y-1'>
-                <label className='text-xs font-bold text-slate-500'>직무</label>
+                <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                  직무 <span className='text-[var(--error)]'>*</span>
+                </label>
                 <input
-                  className='w-full p-2 border rounded-md'
+                  className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all'
                   value={data.personalInfo.role}
                   onChange={(e) => updatePersonalInfo({ role: e.target.value })}
                 />
@@ -58,11 +149,11 @@ export function ResumeForm() {
             </div>
             <div className='grid grid-cols-2 gap-4'>
               <div className='space-y-1'>
-                <label className='text-xs font-bold text-slate-500'>
-                  이메일
+                <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                  이메일 <span className='text-[var(--error)]'>*</span>
                 </label>
                 <input
-                  className='w-full p-2 border rounded-md'
+                  className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all'
                   value={data.personalInfo.email}
                   onChange={(e) =>
                     updatePersonalInfo({ email: e.target.value })
@@ -70,11 +161,11 @@ export function ResumeForm() {
                 />
               </div>
               <div className='space-y-1'>
-                <label className='text-xs font-bold text-slate-500'>
-                  연락처
+                <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                  연락처 <span className='text-[var(--error)]'>*</span>
                 </label>
                 <input
-                  className='w-full p-2 border rounded-md'
+                  className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all'
                   value={data.personalInfo.phone}
                   onChange={(e) =>
                     updatePersonalInfo({ phone: e.target.value })
@@ -85,12 +176,12 @@ export function ResumeForm() {
             <div className='grid grid-cols-1 gap-4'>
               {data.personalInfo.github !== undefined && (
                 <div className='space-y-1 relative group'>
-                  <label className='text-xs font-bold text-slate-500'>
+                  <label className='text-xs font-bold text-[var(--text-secondary)]'>
                     GitHub
                   </label>
                   <div className='flex gap-2'>
                     <input
-                      className='w-full p-2 border rounded-md'
+                      className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all'
                       placeholder='github.com/username'
                       value={data.personalInfo.github || ''}
                       onChange={(e) =>
@@ -110,12 +201,12 @@ export function ResumeForm() {
 
               {data.personalInfo.portfolio !== undefined && (
                 <div className='space-y-1 relative group'>
-                  <label className='text-xs font-bold text-slate-500'>
+                  <label className='text-xs font-bold text-[var(--text-secondary)]'>
                     Portfolio
                   </label>
                   <div className='flex gap-2'>
                     <input
-                      className='w-full p-2 border rounded-md'
+                      className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all'
                       placeholder='my-portfolio.com'
                       value={data.personalInfo.portfolio || ''}
                       onChange={(e) =>
@@ -140,7 +231,7 @@ export function ResumeForm() {
               {data.personalInfo.github === undefined && (
                 <button
                   onClick={() => updatePersonalInfo({ github: '' })}
-                  className='flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-lg transition-colors'
+                  className='flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--neutral-20)] text-[var(--text-secondary)] text-xs font-bold rounded-lg transition-colors'
                 >
                   <Plus size={14} /> GitHub 추가하기
                 </button>
@@ -148,23 +239,27 @@ export function ResumeForm() {
               {data.personalInfo.portfolio === undefined && (
                 <button
                   onClick={() => updatePersonalInfo({ portfolio: '' })}
-                  className='flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-lg transition-colors'
+                  className='flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-subtle)] hover:bg-[var(--neutral-20)] text-[var(--text-secondary)] text-xs font-bold rounded-lg transition-colors'
                 >
                   <Plus size={14} /> 포트폴리오 추가하기
                 </button>
               )}
             </div>
             <div className='space-y-1'>
-              <label className='text-xs font-bold text-slate-500'>
-                자기소개
+              <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                자기소개 <span className='text-[var(--error)]'>*</span>
               </label>
               <textarea
-                className='w-full p-2 border rounded-md h-24'
+                className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all h-24'
+                placeholder='나를 가장 잘 나타내는 한 줄 요약 혹은 자기소개를 입력하세요.'
                 value={data.personalInfo.summary}
                 onChange={(e) =>
                   updatePersonalInfo({ summary: e.target.value })
                 }
               />
+              <p className='text-[10px] text-[var(--text-tertiary)]'>
+                Tip: 직무와 관련된 핵심 역량을 포함하면 좋아요!
+              </p>
             </div>
           </div>
         )}
@@ -192,7 +287,7 @@ export function ResumeForm() {
               >
                 <div className='flex justify-between items-center'>
                   <input
-                    className='font-bold text-slate-700 border-none bg-transparent focus:ring-0'
+                    className='font-bold text-[var(--text-primary)] border-none bg-transparent focus:ring-0 outline-none'
                     value={stack.category}
                     onChange={(e) => {
                       const newStacks = [...data.techStacks];
@@ -212,7 +307,7 @@ export function ResumeForm() {
                   </button>
                 </div>
                 <input
-                  className='w-full p-2 border rounded-md text-sm'
+                  className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all text-sm'
                   placeholder='쉼표로 구분하여 입력 (예: Java, Spring Boot, MySQL)'
                   value={stack.items.join(', ')}
                   onChange={(e) => {
@@ -274,11 +369,11 @@ export function ResumeForm() {
 
                 <div className='grid grid-cols-2 gap-4'>
                   <div className='space-y-1'>
-                    <label className='text-xs font-bold text-slate-500'>
-                      프로젝트명
+                    <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                      프로젝트명 <span className='text-[var(--error)]'>*</span>
                     </label>
                     <input
-                      className='w-full p-2 border rounded-md bg-white'
+                      className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white'
                       value={project.title}
                       onChange={(e) => {
                         const newProjects = [...data.projects];
@@ -321,19 +416,76 @@ export function ResumeForm() {
                   </div>
                   <div className='space-y-1'>
                     <label className='text-xs font-bold text-slate-500'>
-                      사용 기술 (Tech Stack)
+                      프로젝트 유형
                     </label>
-                    <input
-                      className='w-full p-2 border rounded-md bg-white'
-                      placeholder='React, Next.js, Tailwind CSS'
-                      value={project.techStack}
-                      onChange={(e) => {
-                        const newProjects = [...data.projects];
-                        newProjects[idx].techStack = e.target.value;
-                        updateProjects(newProjects);
-                      }}
-                    />
+                    <div className='flex gap-2'>
+                      <select
+                        className='flex-1 p-2 border rounded-md bg-white text-sm'
+                        value={project.type || '개인'}
+                        onChange={(e) => {
+                          const newProjects = [...data.projects];
+                          newProjects[idx].type = e.target.value as
+                            | '개인'
+                            | '팀';
+                          updateProjects(newProjects);
+                        }}
+                      >
+                        <option value='개인'>개인 프로젝트</option>
+                        <option value='팀'>팀 프로젝트</option>
+                      </select>
+                      {project.type === '팀' && (
+                        <div className='flex items-center gap-1 w-1/3'>
+                          <input
+                            type='number'
+                            className='w-full p-2 border rounded-md bg-white text-sm'
+                            placeholder='인원'
+                            value={project.teamSize || ''}
+                            onChange={(e) => {
+                              const newProjects = [...data.projects];
+                              newProjects[idx].teamSize =
+                                parseInt(e.target.value) || 0;
+                              updateProjects(newProjects);
+                            }}
+                          />
+                          <span className='text-xs text-slate-500 whitespace-nowrap'>
+                            명
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
+                </div>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    사용 기술 (Tech Stack)
+                  </label>
+                  <input
+                    className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white'
+                    placeholder='React, Next.js, Tailwind CSS'
+                    value={project.techStack}
+                    onChange={(e) => {
+                      const newProjects = [...data.projects];
+                      newProjects[idx].techStack = e.target.value;
+                      updateProjects(newProjects);
+                    }}
+                  />
+                </div>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    프로젝트 설명 (간략 요약)
+                  </label>
+                  <textarea
+                    className='w-full p-2 border rounded-md bg-white text-sm min-h-[60px]'
+                    placeholder='프로젝트의 목적과 주요 기능을 한눈에 알 수 있게 요약해 주세요.'
+                    value={project.summary || ''}
+                    onChange={(e) => {
+                      const newProjects = [...data.projects];
+                      newProjects[idx].summary = e.target.value;
+                      updateProjects(newProjects);
+                    }}
+                  />
                 </div>
 
                 {/* Project Links */}
@@ -358,18 +510,43 @@ export function ResumeForm() {
                   <div className='space-y-2'>
                     {(project.links || []).map((link, lIdx) => (
                       <div key={lIdx} className='flex gap-2 items-center'>
-                        <input
+                        <select
                           className='w-1/3 p-2 border rounded-md bg-white text-sm'
-                          placeholder='레이블 (예: GitHub)'
-                          value={link.label}
+                          value={
+                            ['GitHub', 'Portfolio', 'Demo'].includes(link.label)
+                              ? link.label
+                              : 'custom'
+                          }
                           onChange={(e) => {
                             const newProjects = [...data.projects];
                             const links = [...(newProjects[idx].links || [])];
-                            links[lIdx].label = e.target.value;
+                            links[lIdx].label =
+                              e.target.value === 'custom' ? '' : e.target.value;
                             newProjects[idx].links = links;
                             updateProjects(newProjects);
                           }}
-                        />
+                        >
+                          <option value='GitHub'>GitHub</option>
+                          <option value='Portfolio'>Portfolio</option>
+                          <option value='Demo'>Demo</option>
+                          <option value='custom'>직접 입력</option>
+                        </select>
+                        {!['GitHub', 'Portfolio', 'Demo'].includes(
+                          link.label,
+                        ) && (
+                          <input
+                            className='w-1/4 p-2 border rounded-md bg-white text-sm'
+                            placeholder='레이블명'
+                            value={link.label}
+                            onChange={(e) => {
+                              const newProjects = [...data.projects];
+                              const links = [...(newProjects[idx].links || [])];
+                              links[lIdx].label = e.target.value;
+                              newProjects[idx].links = links;
+                              updateProjects(newProjects);
+                            }}
+                          />
+                        )}
                         <input
                           className='flex-1 p-2 border rounded-md bg-white text-sm'
                           placeholder='URL (https://...)'
@@ -421,7 +598,7 @@ export function ResumeForm() {
                     {project.description.map((desc, dIdx) => (
                       <div key={dIdx} className='flex gap-2 items-start'>
                         <textarea
-                          className='w-full p-2 border rounded-md bg-white text-sm min-h-[60px]'
+                          className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[60px]'
                           placeholder='작업 내용 및 성과를 입력하세요.'
                           value={desc}
                           onChange={(e) => {

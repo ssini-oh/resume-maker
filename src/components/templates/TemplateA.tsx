@@ -9,20 +9,23 @@ export function TemplateA() {
     data;
 
   return (
-    <div className='max-w-5xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden resume-container h-full'>
-      <div className='flex flex-col md:flex-row h-full min-h-[1100px]'>
+    <div
+      id='resume-content'
+      className='max-w-5xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden resume-container'
+    >
+      <div className='flex flex-col md:flex-row min-h-[1100px]'>
         {/* Left Sidebar (Profile & Skills) */}
-        <aside className='w-full md:w-1/3 bg-slate-900 text-white p-8'>
+        <aside className='w-full md:w-1/3 bg-slate-900 text-white pt-20 px-8 pb-12'>
           <div className='text-center mb-8'>
-            <div className='relative w-40 h-40 mx-auto mb-4 border-4 border-slate-700 rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center'>
-              <svg
-                className='w-24 h-24 text-slate-600'
-                fill='currentColor'
-                viewBox='0 0 24 24'
-              >
-                <path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z' />
-              </svg>
-            </div>
+            {personalInfo.profileImage && (
+              <div className='relative w-40 h-40 mx-auto mb-4 border-4 border-slate-700 rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center'>
+                <img
+                  src={personalInfo.profileImage}
+                  alt={personalInfo.name}
+                  className='w-full h-full object-cover'
+                />
+              </div>
+            )}
             <h1 className='text-3xl font-bold tracking-tight'>
               {personalInfo.name}
             </h1>
@@ -113,10 +116,12 @@ export function TemplateA() {
         <main className='w-full md:w-2/3 p-8 md:p-12 bg-white'>
           {/* Summary */}
           <section className='mb-10'>
-            <h2 className='text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2'>
-              <span className='w-8 h-1 bg-blue-600 rounded'></span>
-              Summary
-            </h2>
+            <div className='mb-6'>
+              <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+                Summary
+              </h2>
+              <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+            </div>
             <p className='text-slate-600 leading-relaxed whitespace-pre-wrap'>
               {personalInfo.summary}
             </p>
@@ -124,10 +129,12 @@ export function TemplateA() {
 
           {/* Project Section */}
           <section className='mb-10'>
-            <h2 className='text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2'>
-              <span className='w-8 h-1 bg-blue-600 rounded'></span>
-              Projects
-            </h2>
+            <div className='mb-8'>
+              <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+                Projects
+              </h2>
+              <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+            </div>
 
             <div className='space-y-10'>
               {projects.map((project) => (
@@ -137,14 +144,29 @@ export function TemplateA() {
                       <h3 className='text-xl font-bold text-slate-800'>
                         {project.title}
                       </h3>
-                      <p className='text-sm text-blue-600 font-semibold'>
+                      <p className='text-sm text-blue-600 font-semibold mb-1'>
                         {project.role} | {project.techStack}
+                        {(project.type || project.teamSize) && (
+                          <span className='ml-2 text-slate-400 font-normal'>
+                            (
+                            {project.type === '팀'
+                              ? `팀 프로젝트 / ${project.teamSize}명`
+                              : '개인 프로젝트'}
+                            )
+                          </span>
+                        )}
                       </p>
                     </div>
-                    <span className='text-sm text-slate-500 font-medium bg-slate-100 px-2 py-1 rounded whitespace-nowrap'>
+                    <span className='text-sm text-slate-500 font-medium bg-slate-100 px-2 py-1 rounded whitespace-nowrap mt-1'>
                       {project.period}
                     </span>
                   </div>
+
+                  {project.summary && (
+                    <p className='text-sm text-slate-600 mb-3 font-medium bg-slate-50 p-2 rounded border-l-2 border-slate-200'>
+                      {project.summary}
+                    </p>
+                  )}
 
                   {project.links && project.links.length > 0 && (
                     <div className='flex flex-wrap gap-3 mb-4 no-print'>
@@ -158,10 +180,8 @@ export function TemplateA() {
                               : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
                           }`}
                         >
-                          {link.label.toLowerCase() === 'github' ? (
+                          {link.label.toLowerCase() === 'github' && (
                             <Github className='w-3.5 h-3.5' />
-                          ) : (
-                            <ExternalLink className='w-3.5 h-3.5' />
                           )}
                           {link.label}
                         </a>
@@ -182,10 +202,12 @@ export function TemplateA() {
           {/* Experience */}
           {workExperiences.length > 0 && (
             <section className='mb-10'>
-              <h2 className='text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2'>
-                <span className='w-8 h-1 bg-blue-600 rounded'></span>
-                Experience
-              </h2>
+              <div className='mb-8'>
+                <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+                  Experience
+                </h2>
+                <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+              </div>
               <div className='space-y-6'>
                 {workExperiences.map((exp) => (
                   <div
@@ -211,10 +233,12 @@ export function TemplateA() {
 
           {/* Education */}
           <section>
-            <h2 className='text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2'>
-              <span className='w-8 h-1 bg-blue-600 rounded'></span>
-              Education
-            </h2>
+            <div className='mb-8'>
+              <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+                Education
+              </h2>
+              <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+            </div>
             <div className='space-y-4'>
               {educations.map((edu) => (
                 <div key={edu.id} className='flex justify-between items-center'>
