@@ -1036,7 +1036,7 @@ export function ResumeForm() {
         >
           <h2 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
             <GraduationCap className='w-5 h-5 text-indigo-600' />
-            학력
+            학력 및 활동
           </h2>
           <ChevronDown
             className={`w-5 h-5 text-slate-400 transition-transform ${
@@ -1045,8 +1045,107 @@ export function ResumeForm() {
           />
         </div>
         {expandedSection === 'education' && (
-          <div className='text-center py-8 text-sm text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200'>
-            학력 섹션은 곧 구현될 예정입니다.
+          <div className='space-y-6'>
+            {data.educations.map((edu, idx) => (
+              <div
+                key={edu.id}
+                className='p-4 border rounded-lg bg-slate-50/50 space-y-4 relative group'
+              >
+                <button
+                  onClick={() => {
+                    updateEducations(
+                      data.educations.filter((e) => e.id !== edu.id),
+                    );
+                  }}
+                  className='absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors'
+                  title='항목 삭제'
+                >
+                  <Trash2 size={18} />
+                </button>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                    학교/기관명 (Organization){' '}
+                    <span className='text-[var(--error)]'>*</span>
+                  </label>
+                  <input
+                    className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white'
+                    placeholder='예: OO대학교, 스파르타 코딩클럽'
+                    value={edu.organization}
+                    onChange={(e) => {
+                      const newEdus = [...data.educations];
+                      newEdus[idx].organization = e.target.value;
+                      updateEducations(newEdus);
+                    }}
+                  />
+                </div>
+
+                <div className='grid grid-cols-2 gap-4'>
+                  <div className='space-y-1'>
+                    <label className='text-xs font-bold text-slate-500'>
+                      전공/과정 (Major/Track)
+                    </label>
+                    <input
+                      className='w-full p-2 border rounded-md bg-white'
+                      placeholder='예: 컴퓨터공학과, Node.js 트랙'
+                      value={edu.major}
+                      onChange={(e) => {
+                        const newEdus = [...data.educations];
+                        newEdus[idx].major = e.target.value;
+                        updateEducations(newEdus);
+                      }}
+                    />
+                  </div>
+                  <div className='space-y-1'>
+                    <label className='text-xs font-bold text-slate-500'>
+                      기간 (Period)
+                    </label>
+                    <input
+                      className='w-full p-2 border rounded-md bg-white'
+                      placeholder='2018.03 - 2024.02'
+                      value={edu.period}
+                      onChange={(e) => {
+                        const newEdus = [...data.educations];
+                        newEdus[idx].period = e.target.value;
+                        updateEducations(newEdus);
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    상세 내용 (활동 및 성과)
+                  </label>
+                  <textarea
+                    className='w-full p-2 border rounded-md bg-white text-sm min-h-[80px]'
+                    placeholder='주요 수강 과목, 수상 내역, 동아리 활동 등을 입력하세요.'
+                    value={edu.description || ''}
+                    onChange={(e) => {
+                      const newEdus = [...data.educations];
+                      newEdus[idx].description = e.target.value;
+                      updateEducations(newEdus);
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+
+            <button
+              onClick={() => {
+                const newEdu = {
+                  id: Date.now().toString(),
+                  organization: '새로운 항목',
+                  major: '',
+                  period: '',
+                  description: '',
+                };
+                updateEducations([...data.educations, newEdu]);
+              }}
+              className='w-full py-3 flex items-center justify-center gap-2 border-2 border-dashed rounded-md text-slate-500 hover:bg-slate-50 transition-colors'
+            >
+              <Plus size={18} /> 항목 추가
+            </button>
           </div>
         )}
       </section>

@@ -409,24 +409,45 @@ export function TemplateA() {
             </section>
           )}
 
-          {/* Education */}
+          {/* Education & Activities */}
           <section>
             <div className='mb-8'>
               <h2 className='text-xl font-bold text-slate-800 mb-1'>
-                Education
+                Education & Activities
               </h2>
               <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
             </div>
-            <div className='space-y-4'>
+            <div className='space-y-8'>
               {educations.map((edu) => (
-                <div key={edu.id} className='flex justify-between items-center'>
-                  <div>
-                    <h3 className='text-base font-bold text-slate-800'>
-                      {edu.school}
+                <div key={edu.id}>
+                  <div className='flex justify-between items-start mb-1'>
+                    <h3 className='text-lg font-bold text-slate-800'>
+                      {edu.organization}
                     </h3>
-                    <p className='text-sm text-slate-600'>{edu.major}</p>
+                    <span className='text-[10px] text-slate-500 bg-slate-100 px-2 py-1 rounded whitespace-nowrap ml-2'>
+                      {edu.period}
+                    </span>
                   </div>
-                  <span className='text-sm text-slate-500'>{edu.period}</span>
+                  <div className='text-md font-semibold text-slate-600 mb-2'>
+                    {edu.major}
+                  </div>
+
+                  {edu.description && (
+                    <ul className='list-none text-slate-600 space-y-1.5 text-sm m-0 p-0 mt-3'>
+                      {(edu.description || '')
+                        .split('\n')
+                        .filter((line) => line.trim() !== '')
+                        .map((line, j) => (
+                          <li
+                            key={j}
+                            className='flex items-start gap-2 leading-relaxed'
+                          >
+                            <span className='mt-1.5 w-1 h-1 bg-slate-400 rounded-full shrink-0' />
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
