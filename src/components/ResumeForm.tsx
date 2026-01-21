@@ -59,33 +59,8 @@ export function ResumeForm() {
         </div>
       </div>
 
-      {/* Sticky Navigation */}
-      <div className='sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm p-3 -mx-4 mb-4 border-b border-slate-200 flex gap-2 overflow-x-auto no-scrollbar items-center shadow-sm'>
-        {sections.map((section) => (
-          <button
-            key={section.id}
-            onClick={() => scrollToSection(section.id)}
-            className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap transition-all flex items-center gap-1.5 border ${
-              expandedSection === section.id
-                ? 'bg-blue-600 text-white border-blue-600 shadow-md transform scale-105'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
-            }`}
-          >
-            <section.icon size={14} />
-            {section.label}
-          </button>
-        ))}
-      </div>
-
       {/* Personal Info */}
-      <section
-        id='section-personal'
-        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
-          expandedSection === 'personal'
-            ? 'border-blue-200 ring-2 ring-blue-50/50'
-            : 'border-slate-100'
-        }`}
-      >
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('personal')}
@@ -295,14 +270,7 @@ export function ResumeForm() {
       </section>
 
       {/* Tech Stack */}
-      <section
-        id='section-tech'
-        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
-          expandedSection === 'tech'
-            ? 'border-blue-200 ring-2 ring-blue-50/50'
-            : 'border-slate-100'
-        }`}
-      >
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('tech')}
@@ -375,14 +343,7 @@ export function ResumeForm() {
       </section>
 
       {/* Project Section */}
-      <section
-        id='section-project'
-        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
-          expandedSection === 'project'
-            ? 'border-blue-200 ring-2 ring-blue-50/50'
-            : 'border-slate-100'
-        }`}
-      >
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('project')}
@@ -827,14 +788,7 @@ export function ResumeForm() {
       </section>
 
       {/* Experience Section */}
-      <section
-        id='section-experience'
-        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
-          expandedSection === 'experience'
-            ? 'border-blue-200 ring-2 ring-blue-50/50'
-            : 'border-slate-100'
-        }`}
-      >
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('experience')}
@@ -857,14 +811,7 @@ export function ResumeForm() {
       </section>
 
       {/* Education Section */}
-      <section
-        id='section-education'
-        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
-          expandedSection === 'education'
-            ? 'border-blue-200 ring-2 ring-blue-50/50'
-            : 'border-slate-100'
-        }`}
-      >
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('education')}

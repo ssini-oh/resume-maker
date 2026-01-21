@@ -190,26 +190,28 @@ export function TemplateA() {
 
                   {/* 1. Roles (주요 업무) */}
                   {project.roles && project.roles.length > 0 && (
-                    <div className='mb-4'>
-                      <h4 className='text-sm font-bold text-slate-700 mb-2 border-l-4 border-slate-300 pl-2'>
-                        주요 업무 및 역할
+                    <div className='mb-6'>
+                      <h4 className='text-sm font-bold text-slate-900 mb-3 flex items-center gap-2'>
+                        <div className='w-1 h-4 bg-slate-800 rounded-full'></div>
+                        주요 업무
                       </h4>
-                      <div className='space-y-3'>
+                      <div className='space-y-4'>
                         {project.roles.map((role, i) => (
-                          <div key={i}>
-                            <div className='text-sm font-bold text-slate-800 mb-1 pointer-events-none'>
-                              • {role.title}
+                          <div key={i} className='pl-2'>
+                            <div className='text-sm font-bold text-slate-800 mb-1.5'>
+                              {role.title}
                             </div>
-                            <ul className='list-disc list-inside ml-2 text-slate-600 space-y-1 text-sm'>
+                            <ul className='list-none text-slate-600 space-y-1.5 text-sm m-0 p-0'>
                               {(role.description || '')
                                 .split('\n')
                                 .filter((line) => line.trim() !== '')
                                 .map((line, j) => (
                                   <li
                                     key={j}
-                                    className='leading-relaxed pl-1 -indent-1'
+                                    className='flex items-start gap-2 leading-relaxed'
                                   >
-                                    {line}
+                                    <span className='mt-1.5 w-1 h-1 bg-slate-400 rounded-full shrink-0' />
+                                    <span>{line}</span>
                                   </li>
                                 ))}
                             </ul>
@@ -221,58 +223,66 @@ export function TemplateA() {
 
                   {/* 2. Achievements (주요 성과) */}
                   {project.achievements && (
-                    <div className='mb-4'>
-                      <h4 className='text-sm font-bold text-blue-600 mb-2 border-l-4 border-blue-200 pl-2'>
+                    <div className='mb-6'>
+                      <h4 className='text-sm font-bold text-blue-700 mb-3 flex items-center gap-2'>
+                        <div className='w-1 h-4 bg-blue-600 rounded-full'></div>
                         주요 성과
                       </h4>
-                      <ul className='list-disc list-inside ml-2 text-slate-600 space-y-1 text-sm'>
-                        {(project.achievements || '')
-                          .split('\n')
-                          .filter((line) => line.trim() !== '')
-                          .map((line, j) => (
-                            <li
-                              key={j}
-                              className='leading-relaxed pl-1 -indent-1 font-medium text-slate-700'
-                            >
-                              {line}
-                            </li>
-                          ))}
-                      </ul>
+                      <div className='bg-blue-50/50 rounded-lg p-4 border border-blue-100/50'>
+                        <ul className='list-none text-slate-700 space-y-2 text-sm m-0 p-0'>
+                          {(project.achievements || '')
+                            .split('\n')
+                            .filter((line) => line.trim() !== '')
+                            .map((line, j) => (
+                              <li
+                                key={j}
+                                className='flex items-start gap-2 leading-relaxed font-medium'
+                              >
+                                <span className='mt-1.5 w-1 h-1 bg-blue-500 rounded-full shrink-0' />
+                                {line}
+                              </li>
+                            ))}
+                        </ul>
+                      </div>
                     </div>
                   )}
 
-                  {/* 3. Troubleshooting (트러블슈팅) */}
+                  {/* 3. Troubleshooting (트러블슈팅 - Micro Case Study) */}
                   {project.troubleshooting &&
                     project.troubleshooting.length > 0 && (
                       <div className='mb-4'>
-                        <h4 className='text-sm font-bold text-rose-500 mb-2 border-l-4 border-rose-200 pl-2'>
-                          트러블슈팅
+                        <h4 className='text-sm font-bold text-slate-900 mb-3 flex items-center gap-2'>
+                          <div className='w-1 h-4 bg-slate-400 rounded-full'></div>
+                          트러블슈팅 & 문제 해결
                         </h4>
                         <div className='space-y-4'>
                           {project.troubleshooting.map((ts, i) => (
                             <div
                               key={i}
-                              className='bg-rose-50/50 p-3 rounded-md border border-rose-100/50'
+                              className='group relative pl-4 border-l-2 border-slate-200 hover:border-slate-400 transition-colors duration-300'
                             >
-                              <div className='text-sm font-bold text-rose-700 mb-2'>
-                                🚨 {ts.title}
-                              </div>
-                              <div className='space-y-2 text-sm text-slate-600'>
-                                <div className='flex gap-2'>
-                                  <span className='font-bold text-slate-500 min-w-[30px]'>
-                                    분석
+                              <div className='absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-slate-200 group-hover:bg-slate-400 transition-colors duration-300' />
+
+                              <h5 className='text-sm font-bold text-slate-900 mb-2'>
+                                {ts.title}
+                              </h5>
+
+                              <div className='space-y-3'>
+                                <div className='text-sm'>
+                                  <span className='inline-block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1'>
+                                    Analysis
                                   </span>
-                                  <div className='flex-1 leading-relaxed'>
+                                  <p className='text-slate-600 leading-relaxed bg-slate-50 p-2 rounded text-xs'>
                                     {ts.process}
-                                  </div>
+                                  </p>
                                 </div>
-                                <div className='flex gap-2'>
-                                  <span className='font-bold text-slate-500 min-w-[30px]'>
-                                    해결
+                                <div className='text-sm'>
+                                  <span className='inline-block text-[11px] font-bold text-emerald-600 uppercase tracking-wider mb-1'>
+                                    Solution & Impact
                                   </span>
-                                  <div className='flex-1 leading-relaxed text-slate-800 font-medium'>
+                                  <p className='text-slate-800 leading-relaxed font-medium'>
                                     {ts.result}
-                                  </div>
+                                  </p>
                                 </div>
                               </div>
                             </div>
