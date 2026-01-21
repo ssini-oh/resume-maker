@@ -188,31 +188,98 @@ export function TemplateA() {
                     </div>
                   )}
 
-                  <div className='space-y-3'>
-                    {project.responsibilities?.map((resp, i) => (
-                      <div key={i}>
-                        {resp.group && (
-                          <div className='text-sm font-bold text-slate-700 mb-1 flex items-center gap-2'>
-                            <span className='w-1 h-1 rounded-full bg-slate-400'></span>
-                            {resp.group}
+                  {/* 1. Roles (주요 업무) */}
+                  {project.roles && project.roles.length > 0 && (
+                    <div className='mb-4'>
+                      <h4 className='text-sm font-bold text-slate-700 mb-2 border-l-4 border-slate-300 pl-2'>
+                        주요 업무 및 역할
+                      </h4>
+                      <div className='space-y-3'>
+                        {project.roles.map((role, i) => (
+                          <div key={i}>
+                            <div className='text-sm font-bold text-slate-800 mb-1 pointer-events-none'>
+                              • {role.title}
+                            </div>
+                            <ul className='list-disc list-inside ml-2 text-slate-600 space-y-1 text-sm'>
+                              {(role.description || '')
+                                .split('\n')
+                                .filter((line) => line.trim() !== '')
+                                .map((line, j) => (
+                                  <li
+                                    key={j}
+                                    className='leading-relaxed pl-1 -indent-1'
+                                  >
+                                    {line}
+                                  </li>
+                                ))}
+                            </ul>
                           </div>
-                        )}
-                        <ul className='list-disc list-inside ml-2 text-slate-600 space-y-1 text-sm'>
-                          {(resp.content || '')
-                            .split('\n')
-                            .filter((line) => line.trim() !== '')
-                            .map((line, j) => (
-                              <li
-                                key={j}
-                                className='leading-relaxed pl-1 -indent-1'
-                              >
-                                {line}
-                              </li>
-                            ))}
-                        </ul>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  )}
+
+                  {/* 2. Achievements (주요 성과) */}
+                  {project.achievements && (
+                    <div className='mb-4'>
+                      <h4 className='text-sm font-bold text-blue-600 mb-2 border-l-4 border-blue-200 pl-2'>
+                        주요 성과
+                      </h4>
+                      <ul className='list-disc list-inside ml-2 text-slate-600 space-y-1 text-sm'>
+                        {(project.achievements || '')
+                          .split('\n')
+                          .filter((line) => line.trim() !== '')
+                          .map((line, j) => (
+                            <li
+                              key={j}
+                              className='leading-relaxed pl-1 -indent-1 font-medium text-slate-700'
+                            >
+                              {line}
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* 3. Troubleshooting (트러블슈팅) */}
+                  {project.troubleshooting &&
+                    project.troubleshooting.length > 0 && (
+                      <div className='mb-4'>
+                        <h4 className='text-sm font-bold text-rose-500 mb-2 border-l-4 border-rose-200 pl-2'>
+                          트러블슈팅
+                        </h4>
+                        <div className='space-y-4'>
+                          {project.troubleshooting.map((ts, i) => (
+                            <div
+                              key={i}
+                              className='bg-rose-50/50 p-3 rounded-md border border-rose-100/50'
+                            >
+                              <div className='text-sm font-bold text-rose-700 mb-2'>
+                                🚨 {ts.title}
+                              </div>
+                              <div className='space-y-2 text-sm text-slate-600'>
+                                <div className='flex gap-2'>
+                                  <span className='font-bold text-slate-500 min-w-[30px]'>
+                                    분석
+                                  </span>
+                                  <div className='flex-1 leading-relaxed'>
+                                    {ts.process}
+                                  </div>
+                                </div>
+                                <div className='flex gap-2'>
+                                  <span className='font-bold text-slate-500 min-w-[30px]'>
+                                    해결
+                                  </span>
+                                  <div className='flex-1 leading-relaxed text-slate-800 font-medium'>
+                                    {ts.result}
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                 </div>
               ))}
             </div>

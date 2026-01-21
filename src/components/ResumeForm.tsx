@@ -59,8 +59,33 @@ export function ResumeForm() {
         </div>
       </div>
 
+      {/* Sticky Navigation */}
+      <div className='sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm p-3 -mx-4 mb-4 border-b border-slate-200 flex gap-2 overflow-x-auto no-scrollbar items-center shadow-sm'>
+        {sections.map((section) => (
+          <button
+            key={section.id}
+            onClick={() => scrollToSection(section.id)}
+            className={`px-3 py-1.5 text-xs font-bold rounded-lg whitespace-nowrap transition-all flex items-center gap-1.5 border ${
+              expandedSection === section.id
+                ? 'bg-blue-600 text-white border-blue-600 shadow-md transform scale-105'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+            }`}
+          >
+            <section.icon size={14} />
+            {section.label}
+          </button>
+        ))}
+      </div>
+
       {/* Personal Info */}
-      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+      <section
+        id='section-personal'
+        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
+          expandedSection === 'personal'
+            ? 'border-blue-200 ring-2 ring-blue-50/50'
+            : 'border-slate-100'
+        }`}
+      >
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('personal')}
@@ -270,7 +295,14 @@ export function ResumeForm() {
       </section>
 
       {/* Tech Stack */}
-      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+      <section
+        id='section-tech'
+        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
+          expandedSection === 'tech'
+            ? 'border-blue-200 ring-2 ring-blue-50/50'
+            : 'border-slate-100'
+        }`}
+      >
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('tech')}
@@ -343,7 +375,14 @@ export function ResumeForm() {
       </section>
 
       {/* Project Section */}
-      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+      <section
+        id='section-project'
+        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
+          expandedSection === 'project'
+            ? 'border-blue-200 ring-2 ring-blue-50/50'
+            : 'border-slate-100'
+        }`}
+      >
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('project')}
@@ -586,52 +625,49 @@ export function ResumeForm() {
                   </div>
                 </div>
 
-                {/* Responsibilities (Group + Content Editor) */}
+                {/* 1. Roles (주요 업무 및 역할) */}
                 <div className='space-y-3'>
                   <label className='text-xs font-bold text-slate-500 flex justify-between items-center'>
-                    상세 업무 및 성과 (Responsibilities)
+                    주요 업무 및 역할 (Roles)
                     <button
                       onClick={() => {
                         const newProjects = [...data.projects];
-                        newProjects[idx].responsibilities = [
-                          ...(project.responsibilities || []),
-                          { group: '', content: '' },
+                        newProjects[idx].roles = [
+                          ...(project.roles || []),
+                          { title: '', description: '' },
                         ];
                         updateProjects(newProjects);
                       }}
                       className='text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1'
                     >
-                      <Plus size={12} /> 그룹 추가
+                      <Plus size={12} /> 추가
                     </button>
                   </label>
                   <div className='space-y-3'>
-                    {(project.responsibilities || []).map((resp, rIdx) => (
+                    {(project.roles || []).map((role, rIdx) => (
                       <div
                         key={rIdx}
                         className='p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2'
                       >
                         <div className='flex justify-between items-center'>
                           <input
-                            className='w-1/2 p-2 border border-slate-200 rounded text-sm font-bold bg-white focus:border-[var(--border-focus)] outline-none'
-                            placeholder='그룹명 (예: 주요 기능 개발)'
-                            value={resp.group}
+                            className='w-[90%] p-2 border border-slate-200 rounded text-sm font-bold bg-white focus:border-[var(--border-focus)] outline-none'
+                            placeholder='업무 제목 (예: 실시간 채팅 시스템 구현)'
+                            value={role.title}
                             onChange={(e) => {
                               const newProjects = [...data.projects];
-                              const responsibilities = [
-                                ...newProjects[idx].responsibilities,
-                              ];
-                              responsibilities[rIdx].group = e.target.value;
-                              newProjects[idx].responsibilities =
-                                responsibilities;
+                              const roles = [...newProjects[idx].roles];
+                              roles[rIdx].title = e.target.value;
+                              newProjects[idx].roles = roles;
                               updateProjects(newProjects);
                             }}
                           />
                           <button
                             onClick={() => {
                               const newProjects = [...data.projects];
-                              newProjects[idx].responsibilities = newProjects[
+                              newProjects[idx].roles = newProjects[
                                 idx
-                              ].responsibilities.filter((_, i) => i !== rIdx);
+                              ].roles.filter((_, i) => i !== rIdx);
                               updateProjects(newProjects);
                             }}
                             className='text-slate-400 hover:text-red-500'
@@ -640,20 +676,124 @@ export function ResumeForm() {
                           </button>
                         </div>
                         <textarea
-                          className='w-full p-2 border border-slate-200 rounded focus:border-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[80px] leading-relaxed resize-y'
+                          className='w-full p-2 border border-slate-200 rounded focus:border-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[60px] leading-relaxed resize-y'
                           placeholder='- 상세 내용을 입력하세요.&#13;&#10;- 줄바꿈 시 자동으로 글머리 기호가 적용됩니다.'
-                          value={resp.content}
+                          value={role.description}
                           onChange={(e) => {
                             const newProjects = [...data.projects];
-                            const responsibilities = [
-                              ...newProjects[idx].responsibilities,
-                            ];
-                            responsibilities[rIdx].content = e.target.value;
-                            newProjects[idx].responsibilities =
-                              responsibilities;
+                            const roles = [...newProjects[idx].roles];
+                            roles[rIdx].description = e.target.value;
+                            newProjects[idx].roles = roles;
                             updateProjects(newProjects);
                           }}
                         />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 2. Achievements (주요 성과) */}
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    주요 성과 (Achievements)
+                  </label>
+                  <textarea
+                    className='w-full p-2 border rounded-md bg-white text-sm min-h-[80px]'
+                    placeholder='프로젝트를 통해 달성한 주요 성과를 입력하세요. (줄바꿈하면 자동으로 리스트로 변환됩니다)'
+                    value={project.achievements || ''}
+                    onChange={(e) => {
+                      const newProjects = [...data.projects];
+                      newProjects[idx].achievements = e.target.value;
+                      updateProjects(newProjects);
+                    }}
+                  />
+                </div>
+
+                {/* 3. Troubleshooting (트러블슈팅) */}
+                <div className='space-y-3'>
+                  <label className='text-xs font-bold text-slate-500 flex justify-between items-center'>
+                    트러블슈팅 (Troubleshooting)
+                    <button
+                      onClick={() => {
+                        const newProjects = [...data.projects];
+                        newProjects[idx].troubleshooting = [
+                          ...(project.troubleshooting || []),
+                          { title: '', process: '', result: '' },
+                        ];
+                        updateProjects(newProjects);
+                      }}
+                      className='text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1'
+                    >
+                      <Plus size={12} /> 추가
+                    </button>
+                  </label>
+                  <div className='space-y-3'>
+                    {(project.troubleshooting || []).map((ts, tIdx) => (
+                      <div
+                        key={tIdx}
+                        className='p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2'
+                      >
+                        <div className='flex justify-between items-center'>
+                          <input
+                            className='w-[90%] p-2 border border-slate-200 rounded text-sm font-bold bg-white focus:border-[var(--border-focus)] outline-none'
+                            placeholder='이슈 제목 (예: 재고 차감 시 동시성 이슈)'
+                            value={ts.title}
+                            onChange={(e) => {
+                              const newProjects = [...data.projects];
+                              const troubleshooting = [
+                                ...newProjects[idx].troubleshooting,
+                              ];
+                              troubleshooting[tIdx].title = e.target.value;
+                              newProjects[idx].troubleshooting =
+                                troubleshooting;
+                              updateProjects(newProjects);
+                            }}
+                          />
+                          <button
+                            onClick={() => {
+                              const newProjects = [...data.projects];
+                              newProjects[idx].troubleshooting = newProjects[
+                                idx
+                              ].troubleshooting.filter((_, i) => i !== tIdx);
+                              updateProjects(newProjects);
+                            }}
+                            className='text-slate-400 hover:text-red-500'
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                        <div className='grid grid-cols-1 gap-2'>
+                          <textarea
+                            className='w-full p-2 border border-slate-200 rounded focus:border-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[60px] leading-relaxed resize-y'
+                            placeholder='해결 과정 (분석 및 시도한 방법)'
+                            value={ts.process}
+                            onChange={(e) => {
+                              const newProjects = [...data.projects];
+                              const troubleshooting = [
+                                ...newProjects[idx].troubleshooting,
+                              ];
+                              troubleshooting[tIdx].process = e.target.value;
+                              newProjects[idx].troubleshooting =
+                                troubleshooting;
+                              updateProjects(newProjects);
+                            }}
+                          />
+                          <textarea
+                            className='w-full p-2 border border-slate-200 rounded focus:border-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[60px] leading-relaxed resize-y'
+                            placeholder='해결 결과 (최종 결과 및 성과)'
+                            value={ts.result}
+                            onChange={(e) => {
+                              const newProjects = [...data.projects];
+                              const troubleshooting = [
+                                ...newProjects[idx].troubleshooting,
+                              ];
+                              troubleshooting[tIdx].result = e.target.value;
+                              newProjects[idx].troubleshooting =
+                                troubleshooting;
+                              updateProjects(newProjects);
+                            }}
+                          />
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -671,7 +811,9 @@ export function ResumeForm() {
                   period: '',
                   type: '개인' as const,
                   teamSize: 1,
-                  responsibilities: [],
+                  roles: [],
+                  achievements: '',
+                  troubleshooting: [],
                   links: [],
                 };
                 updateProjects([...data.projects, newProject]);
@@ -685,7 +827,14 @@ export function ResumeForm() {
       </section>
 
       {/* Experience Section */}
-      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+      <section
+        id='section-experience'
+        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
+          expandedSection === 'experience'
+            ? 'border-blue-200 ring-2 ring-blue-50/50'
+            : 'border-slate-100'
+        }`}
+      >
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('experience')}
@@ -708,7 +857,14 @@ export function ResumeForm() {
       </section>
 
       {/* Education Section */}
-      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+      <section
+        id='section-education'
+        className={`bg-white p-6 rounded-xl shadow-sm border transition-all ${
+          expandedSection === 'education'
+            ? 'border-blue-200 ring-2 ring-blue-50/50'
+            : 'border-slate-100'
+        }`}
+      >
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('education')}

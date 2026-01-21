@@ -9,7 +9,10 @@ export interface Project {
   summary?: string;
   type?: '개인' | '팀';
   teamSize?: number;
-  responsibilities: { group: string; content: string }[];
+  roles: { title: string; description: string }[];
+  achievements: string;
+  troubleshooting: { title: string; process: string; result: string }[];
+  responsibilities?: { group: string; content: string }[]; // Deprecated
   links?: { label: string; url: string }[];
 }
 
@@ -86,16 +89,27 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         period: '2024.08 - 2024.10',
         type: '팀',
         teamSize: 4,
-        responsibilities: [
+        roles: [
           {
-            group: '주요 기능 개발',
-            content:
-              '실시간 채팅 기능을 위한 WebSocket 및 STOMP 프로토콜 구현\nRedis를 활용한 최근 검색어 및 캐싱 처리로 DB 부하 40% 감소',
+            title: '실시간 채팅 시스템 구현',
+            description:
+              'WebSocket 및 STOMP 프로토콜을 활용하여 실시간 1:1 채팅 기능을 구현했습니다.\nRedis Pub/Sub을 도입하여 다중 서버 환경에서도 정합성 있는 메시지 전송을 보장했습니다.',
           },
           {
-            group: 'Troubleshooting',
-            content:
-              '문제: 재고 차감 시 동시성 이슈로 인한 데이터 불일치 발생\n분석: 다수의 트랜잭션이 동시에 재고 데이터에 접근\n해결: Optimistic Lock을 적용하여 데이터 정합성 보장 및 성능 저하 최소화',
+            title: '검색 성능 최적화',
+            description:
+              '자주 조회되는 검색어에 대해 Redis Caching을 적용하여 DB 부하를 40% 감소시키고 응답 속도를 개선했습니다.',
+          },
+        ],
+        achievements:
+          '일평균 활성 사용자 500명 달성 시뮬레이션 테스트 통과\nAPI 응답 속도 평균 200ms → 80ms 단축',
+        troubleshooting: [
+          {
+            title: '재고 차감 시 동시성 이슈 발생',
+            process:
+              '인기 상품 주문 시 다수의 트랜잭션이 동시에 재고 데이터에 접근하여 Deadlock 및 수량 불일치 현상이 발생했습니다.',
+            result:
+              'Optimistic Lock(낙관적 락)을 적용하여 데이터 정합성을 보장하고, 충돌 발생 시 비즈니스 로직 레벨에서 재시도를 처리하여 사용자 경험을 유지했습니다.',
           },
         ],
         summary:
@@ -112,13 +126,20 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         techStack: 'Spring Security, JWT, JUnit5',
         period: '2024.03 - 2024.06',
         type: '개인',
-        responsibilities: [
+        roles: [
           {
-            group: '주요 기능 개발',
-            content:
-              'Spring Security + JWT를 이용한 인증 및 인가 처리\nJUnit5 기반의 단위 테스트 작성 (테스트 커버리지 80% 달성)',
+            title: '인증/인가 보안 시스템 구축',
+            description:
+              'Spring Security와 JWT를 활용하여 Stateless한 인증 시스템을 구축하고, Refresh Token Rotation 방식을 적용하여 보안성을 강화했습니다.',
+          },
+          {
+            title: '테스트 주도 개발(TDD) 적용',
+            description:
+              'JUnit5를 활용하여 80% 이상의 단위 테스트 커버리지를 달성하고, RestDocs를 통해 API 문서를 자동화했습니다.',
           },
         ],
+        achievements: 'GitHub Star 50개 달성\n오픈 소스 기여 경험 확보',
+        troubleshooting: [],
         summary:
           'JWT 인증 기반의 보안성이 강화된 개인 일정 관리 RESTful API 서버입니다.',
         links: [
