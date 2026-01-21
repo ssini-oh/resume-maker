@@ -11,12 +11,12 @@ export function TemplateA() {
   return (
     <div
       id='resume-content'
-      className='max-w-5xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden resume-container'
+      className='max-w-5xl mx-auto bg-white shadow-xl resume-container'
     >
       <div className='flex flex-col md:flex-row min-h-[1100px]'>
         {/* Left Sidebar (Profile & Skills) */}
         <aside className='w-full md:w-1/3 bg-slate-900 text-white pt-20 px-8 pb-12'>
-          <div className='text-center mb-8'>
+          <div className='text-center mb-12'>
             {personalInfo.profileImage && (
               <div className='relative w-40 h-40 mx-auto mb-4 border-4 border-slate-700 rounded-xl overflow-hidden bg-slate-800 flex items-center justify-center'>
                 <img
@@ -26,15 +26,15 @@ export function TemplateA() {
                 />
               </div>
             )}
-            <h1 className='text-3xl font-bold tracking-tight'>
+            <h1 className='text-2xl font-bold tracking-tight'>
               {personalInfo.name}
             </h1>
-            <p className='text-blue-400 font-medium mt-1'>
+            <p className='text-blue-400 font-medium mt-1 text-sm'>
               {personalInfo.role}
             </p>
           </div>
 
-          <div className='space-y-6'>
+          <div className='space-y-12'>
             <section>
               <h2 className='text-xs uppercase tracking-widest text-slate-400 font-bold mb-3 border-b border-slate-700 pb-1'>
                 Contact
@@ -117,12 +117,10 @@ export function TemplateA() {
           {/* Summary */}
           <section className='mb-10'>
             <div className='mb-6'>
-              <h2 className='text-3xl font-bold text-slate-800 mb-2'>
-                Summary
-              </h2>
-              <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+              <h2 className='text-xl font-bold text-slate-800 mb-1'>Summary</h2>
+              <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
             </div>
-            <p className='text-slate-600 leading-relaxed whitespace-pre-wrap'>
+            <p className='text-slate-600 leading-relaxed whitespace-pre-wrap text-sm'>
               {personalInfo.summary}
             </p>
           </section>
@@ -130,10 +128,10 @@ export function TemplateA() {
           {/* Project Section */}
           <section className='mb-10'>
             <div className='mb-8'>
-              <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+              <h2 className='text-xl font-bold text-slate-800 mb-1'>
                 Projects
               </h2>
-              <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+              <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
             </div>
 
             <div className='space-y-10'>
@@ -141,7 +139,7 @@ export function TemplateA() {
                 <div key={project.id}>
                   <div className='flex flex-col sm:flex-row justify-between items-start gap-2 mb-3'>
                     <div>
-                      <h3 className='text-xl font-bold text-slate-800'>
+                      <h3 className='text-lg font-bold text-slate-800'>
                         {project.title}
                       </h3>
                       <p className='text-sm text-blue-600 font-semibold mb-1'>
@@ -203,10 +201,10 @@ export function TemplateA() {
           {workExperiences.length > 0 && (
             <section className='mb-10'>
               <div className='mb-8'>
-                <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+                <h2 className='text-xl font-bold text-slate-800 mb-1'>
                   Experience
                 </h2>
-                <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+                <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
               </div>
               <div className='space-y-6'>
                 {workExperiences.map((exp) => (
@@ -215,7 +213,7 @@ export function TemplateA() {
                     className='border-l-2 border-slate-200 pl-4 py-1'
                   >
                     <div className='flex justify-between items-start mb-1'>
-                      <h3 className='font-bold text-slate-800 italic'>
+                      <h3 className='text-base font-bold text-slate-800 italic'>
                         {exp.company} ({exp.role})
                       </h3>
                       <span className='text-sm text-slate-500'>
@@ -234,16 +232,18 @@ export function TemplateA() {
           {/* Education */}
           <section>
             <div className='mb-8'>
-              <h2 className='text-3xl font-bold text-slate-800 mb-2'>
+              <h2 className='text-xl font-bold text-slate-800 mb-1'>
                 Education
               </h2>
-              <div className='w-12 h-1 bg-blue-600 rounded-full'></div>
+              <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
             </div>
             <div className='space-y-4'>
               {educations.map((edu) => (
                 <div key={edu.id} className='flex justify-between items-center'>
                   <div>
-                    <h3 className='font-bold text-slate-800'>{edu.school}</h3>
+                    <h3 className='text-base font-bold text-slate-800'>
+                      {edu.school}
+                    </h3>
                     <p className='text-sm text-slate-600'>{edu.major}</p>
                   </div>
                   <span className='text-sm text-slate-500'>{edu.period}</span>

@@ -3,13 +3,21 @@
 import { ResumeForm } from '@/components/ResumeForm';
 import { ResumePreview } from '@/components/ResumePreview';
 import { useResumeStore } from '@/store/useResumeStore';
-import { Download, LayoutPanelLeft, Save, Check } from 'lucide-react';
+import {
+  Download,
+  LayoutPanelLeft,
+  Save,
+  Check,
+  Maximize2,
+  X,
+} from 'lucide-react';
 import { exportElementToPdf } from '@/utils/pdfUtils';
 import { useState } from 'react';
 
 export default function Home() {
   const { templateType, setTemplateType, data } = useResumeStore();
   const [isSaved, setIsSaved] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleDownload = async () => {
     const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
@@ -24,9 +32,9 @@ export default function Home() {
   };
 
   return (
-    <main className='flex h-screen overflow-hidden'>
+    <main className='h-screen flex flex-col bg-slate-50 overflow-hidden'>
       {/* Header Bar */}
-      <header className='fixed top-0 left-0 right-0 h-16 bg-white border-b border-slate-200 z-50 px-8 flex items-center justify-between no-print shadow-sm'>
+      <header className='h-16 bg-white border-b border-slate-200 z-50 px-8 flex items-center justify-between no-print shadow-sm flex-shrink-0'>
         <div className='flex items-center gap-6'>
           <div className='flex items-center gap-2 pr-6 border-r border-slate-100'>
             <LayoutPanelLeft className='text-blue-600' size={24} />
@@ -77,34 +85,112 @@ export default function Home() {
       </header>
 
       {/* Main Layout */}
-      <div className='flex w-full pt-16 min-h-screen bg-slate-50'>
-        {/* Left: Input Form (65%) */}
-        <div className='w-[65%] p-8 no-print'>
-          <div className='max-w-3xl mx-auto'>
+      <div className='flex-1 flex overflow-hidden'>
+        {/* Left: Input Form (70%) - Independent Scroll */}
+        <div className='w-[70%] h-full overflow-y-auto no-print p-10 custom-scrollbar'>
+          <div className='max-w-4xl mx-auto'>
             <ResumeForm />
           </div>
+          <div className='h-20' />
         </div>
 
-        {/* Right: Live Preview (35%) - Sticky */}
-        <div className='w-[35%] no-print bg-slate-100/50 border-l border-slate-200 relative'>
-          <div className='sticky top-20 p-6 flex flex-col items-center justify-start h-[calc(100vh-80px)]'>
-            <div className='text-xs font-bold text-slate-400 mb-4 uppercase tracking-widest'>
-              Live Preview
+        {/* Right: Live Preview (30%) - Independent Scroll */}
+        <div className='w-[30%] h-full overflow-y-auto no-print bg-slate-50 border-l border-slate-200 custom-scrollbar'>
+          <div className='p-8 flex flex-col items-center min-h-full'>
+            <div className='w-full mb-6 flex items-center justify-between border-b border-slate-200 pb-2'>
+              <div className='flex items-center gap-2'>
+                <span className='text-[10px] font-bold text-slate-400 uppercase tracking-widest'>
+                  Live Preview
+                </span>
+                <span className='text-[10px] font-medium text-slate-300 px-1.5 py-0.5 bg-slate-100 rounded text-center'>
+                  0.5x
+                </span>
+              </div>
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className='flex items-center gap-1.5 text-[10px] font-bold text-blue-600 hover:text-blue-700 transition-colors bg-blue-50 px-2 py-1 rounded-md active:scale-95'
+              >
+                <Maximize2 size={12} />
+                크게보기
+              </button>
             </div>
+
             <div
-              className='origin-top transform transition-transform duration-300 shadow-2xl rounded-lg'
-              style={{ transform: 'scale(0.35)' }}
+              className='origin-top shadow-2xl bg-white transition-all duration-300 rounded-sm overflow-hidden'
+              style={{
+                width: '800px',
+                transform: 'scale(0.5)',
+                marginBottom: '-100%',
+              }}
             >
-              <ResumePreview />
+              <ResumePreview showBackground={false} />
             </div>
           </div>
         </div>
 
         {/* Hidden Preview for PDF Export (Uses original scale) */}
         <div className='fixed left-[-9999px] top-0 print-container'>
-          <ResumePreview />
+          <ResumePreview showBackground={true} />
         </div>
       </div>
+
+      {/* Full Preview Modal */}
+      {isModalOpen && (
+        <div className='fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10'>
+          {/* Backdrop */}
+          <div
+            className='absolute inset-0 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300'
+            onClick={() => setIsModalOpen(false)}
+          />
+
+          {/* Modal Content */}
+          <div className='relative w-full max-w-5xl h-full flex flex-col items-center animate-in zoom-in-95 fade-in duration-300 overflow-hidden'>
+            {/* Modal Header */}
+            <div className='w-full flex justify-between items-center mb-6 no-print'>
+              <div className='flex items-center gap-3'>
+                <div className='bg-white/10 p-2 rounded-lg backdrop-blur-md border border-white/20'>
+                  <Maximize2 className='text-white w-5 h-5' />
+                </div>
+                <div>
+                  <h3 className='text-xl font-bold text-white'>
+                    전체 화면 미리보기
+                  </h3>
+                  <p className='text-sm text-slate-300 font-medium'>
+                    실제 출력되는 문서의 비율 그대로 확인해 보세요.
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className='p-3 bg-white/10 hover:bg-white/20 text-white rounded-full backdrop-blur-md border border-white/20 transition-all active:scale-95'
+              >
+                <X size={24} />
+              </button>
+            </div>
+
+            {/* Resume Container - Frameless Direct View */}
+            <div className='flex-1 w-full overflow-y-auto custom-scrollbar p-6 bg-slate-800/40 rounded-3xl border border-white/10 backdrop-blur-md'>
+              <div className='mx-auto max-w-[800px] origin-top h-fit mb-10 transition-transform'>
+                <ResumePreview showBackground={false} />
+              </div>
+            </div>
+
+            {/* Bottom Actions */}
+            <div className='mt-8 flex items-center gap-4 no-print'>
+              <button
+                onClick={() => {
+                  setIsModalOpen(false);
+                  handleDownload();
+                }}
+                className='flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl text-lg font-bold transition-all shadow-xl shadow-blue-500/20 active:scale-95'
+              >
+                <Download size={20} />
+                이대로 PDF 다운로드
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

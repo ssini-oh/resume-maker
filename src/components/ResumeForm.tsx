@@ -8,6 +8,10 @@ import {
   ChevronUp,
   User,
   Sparkles,
+  Code2,
+  FolderGit2,
+  Briefcase,
+  GraduationCap,
 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import ProgressBar from './ui/ProgressBar';
@@ -266,24 +270,27 @@ export function ResumeForm() {
       </section>
 
       {/* Tech Stack */}
-      <section className='border rounded-lg overflow-hidden'>
-        <button
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+        <div
+          className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('tech')}
-          className='w-full flex justify-between items-center p-4 bg-slate-50 font-bold text-slate-700'
         >
-          기술 스택
-          {expandedSection === 'tech' ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
+          <h2 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
+            <Code2 className='w-5 h-5 text-purple-600' />
+            기술 스택
+          </h2>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 transition-transform ${
+              expandedSection === 'tech' ? 'rotate-180' : ''
+            }`}
+          />
+        </div>
         {expandedSection === 'tech' && (
-          <div className='p-4 space-y-4'>
+          <div className='space-y-4'>
             {data.techStacks.map((stack, idx) => (
               <div
                 key={idx}
-                className='space-y-2 border-b pb-4 last:border-0 last:pb-0'
+                className='space-y-2 border-b border-slate-50 pb-4 last:border-0 last:pb-0'
               >
                 <div className='flex justify-between items-center'>
                   <input
@@ -336,20 +343,23 @@ export function ResumeForm() {
       </section>
 
       {/* Project Section */}
-      <section className='border rounded-lg overflow-hidden'>
-        <button
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+        <div
+          className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('project')}
-          className='w-full flex justify-between items-center p-4 bg-slate-50 font-bold text-slate-700'
         >
-          프로젝트
-          {expandedSection === 'project' ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
+          <h2 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
+            <FolderGit2 className='w-5 h-5 text-orange-600' />
+            프로젝트
+          </h2>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 transition-transform ${
+              expandedSection === 'project' ? 'rotate-180' : ''
+            }`}
+          />
+        </div>
         {expandedSection === 'project' && (
-          <div className='p-4 space-y-6'>
+          <div className='space-y-6'>
             {data.projects.map((project, idx) => (
               <div
                 key={project.id}
@@ -652,40 +662,46 @@ export function ResumeForm() {
       </section>
 
       {/* Experience Section */}
-      <section className='border rounded-lg overflow-hidden'>
-        <button
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+        <div
+          className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('experience')}
-          className='w-full flex justify-between items-center p-4 bg-slate-50 font-bold text-slate-700'
         >
-          경력
-          {expandedSection === 'experience' ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
+          <h2 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
+            <Briefcase className='w-5 h-5 text-cyan-600' />
+            경력
+          </h2>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 transition-transform ${
+              expandedSection === 'experience' ? 'rotate-180' : ''
+            }`}
+          />
+        </div>
         {expandedSection === 'experience' && (
-          <div className='p-4 text-center text-sm text-slate-400'>
+          <div className='text-center py-8 text-sm text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200'>
             경력 섹션은 곧 구현될 예정입니다.
           </div>
         )}
       </section>
 
       {/* Education Section */}
-      <section className='border rounded-lg overflow-hidden'>
-        <button
+      <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
+        <div
+          className='flex justify-between items-center mb-6 cursor-pointer group'
           onClick={() => toggleSection('education')}
-          className='w-full flex justify-between items-center p-4 bg-slate-50 font-bold text-slate-700'
         >
-          학력
-          {expandedSection === 'education' ? (
-            <ChevronUp size={20} />
-          ) : (
-            <ChevronDown size={20} />
-          )}
-        </button>
+          <h2 className='text-lg font-bold text-slate-800 flex items-center gap-2'>
+            <GraduationCap className='w-5 h-5 text-indigo-600' />
+            학력
+          </h2>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 transition-transform ${
+              expandedSection === 'education' ? 'rotate-180' : ''
+            }`}
+          />
+        </div>
         {expandedSection === 'education' && (
-          <div className='p-4 text-center text-sm text-slate-400'>
+          <div className='text-center py-8 text-sm text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200'>
             학력 섹션은 곧 구현될 예정입니다.
           </div>
         )}
