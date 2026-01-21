@@ -6,6 +6,8 @@ interface PeriodInputProps {
   label?: string;
   isCurrent?: boolean; // For "Present" toggle
   onCurrentChange?: (checked: boolean) => void;
+  currentText?: string;
+  checkboxLabel?: string;
 }
 
 export default function PeriodInput({
@@ -14,6 +16,8 @@ export default function PeriodInput({
   label = '기간 (Period)',
   isCurrent,
   onCurrentChange,
+  currentText = 'Present',
+  checkboxLabel = '현재 진행중',
 }: PeriodInputProps) {
   const [start, setStart] = useState('');
   const [end, setEnd] = useState('');
@@ -27,23 +31,16 @@ export default function PeriodInput({
     }
     const parts = value.split(' - ');
     if (parts.length > 0) setStart(parts[0].replace('.', '-')); // YYYY.MM -> YYYY-MM for input
-    if (parts.length > 1 && parts[1] !== 'Present')
+    if (parts.length > 1 && parts[1] !== currentText)
       setEnd(parts[1].replace('.', '-'));
-  }, [value]);
+  }, [value, currentText]);
 
   const updateValue = (newStart: string, newEnd: string, current: boolean) => {
     const formattedStart = newStart.replace('-', '.'); // YYYY-MM -> YYYY.MM
     let formattedEnd = newEnd.replace('-', '.');
 
     if (current) {
-      formattedEnd = 'Present'; // This will be handled by Template rendering logic if needed, or just displayed
-      // Ideally, the parent component handles "Present" via isCurrent prop, but we can emit a formatted string too.
-      // However, usually "Present" is display logic. The period string might just be "2024.01 - " or "2024.01 - Present"
-      // Let's stick to the convention: if isCurrent is true, the string ends with " - Present" OR handled by parent.
-      // Actually, relying on the parent's `isCurrent` state is safer for the data model.
-      formattedEnd = ''; // If current, we might not store end date in period string?
-      // Wait, let's look at existing data: "2024.03 - 2024.06"
-      // If current: "2023.01 - Present" (based on my previous plan)
+      formattedEnd = currentText;
     }
 
     if (!newStart && !newEnd) {
@@ -52,7 +49,7 @@ export default function PeriodInput({
     }
 
     if (current) {
-      onChange(`${formattedStart} - Present`);
+      onChange(`${formattedStart} - ${currentText}`);
     } else {
       onChange(`${formattedStart} - ${formattedEnd}`);
     }
@@ -108,7 +105,7 @@ export default function PeriodInput({
               onChange={handleCurrentToggle}
             />
             <span className='text-xs text-slate-600 font-medium'>
-              현재진행중 (Present)
+              {checkboxLabel}
             </span>
           </label>
         </div>

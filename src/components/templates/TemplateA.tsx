@@ -308,11 +308,6 @@ export function TemplateA() {
                           <h3 className='text-lg font-bold text-slate-800 break-keep'>
                             {exp.company}
                           </h3>
-                          {exp.isCurrent && (
-                            <span className='text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded font-bold border border-green-200'>
-                              Current
-                            </span>
-                          )}
                         </div>
                         <span className='text-[10px] text-slate-500 bg-slate-100 px-2 py-1 rounded whitespace-nowrap ml-2'>
                           {exp.period}

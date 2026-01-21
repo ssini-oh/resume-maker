@@ -5,22 +5,24 @@ export interface Project {
   title: string;
   role: string;
   techStack: string;
-  period: string;
+  period: string; // "YYYY.MM - YYYY.MM" or "YYYY.MM - 진행 중"
+  isCurrent?: boolean;
   summary?: string;
   type?: '개인' | '팀';
   teamSize?: number;
   roles: { title: string; description: string }[];
   achievements: string;
   troubleshooting: { title: string; process: string; result: string }[];
-  responsibilities?: { group: string; content: string }[]; // Deprecated
   links?: { label: string; url: string }[];
 }
 
 export interface Education {
   id: string;
-  school: string;
+  organization: string; // School or Bootcamp name
   major: string;
   period: string;
+  isCurrent?: boolean;
+  description?: string; // Achievements or details (bullet points)
 }
 
 export interface Experience {
@@ -71,137 +73,169 @@ interface ResumeStore {
 export const useResumeStore = create<ResumeStore>((set) => ({
   data: {
     personalInfo: {
-      name: '홍길동',
-      role: 'Backend Developer',
-      email: 'hong.gildong@email.com',
+      name: '김겨울',
+      role: 'Backend Engineer',
+      email: 'winter.kim@example.com',
       phone: '010-1234-5678',
-      github: 'github.com/hong-gildong',
-      portfolio: '',
+      github: 'github.com/winterkim',
+      portfolio: 'winterkim.dev',
       summary:
-        '대규모 트래픽 처리와 클린 코드에 관심이 많은 신입 백엔드 개발자입니다. 효율적인 알고리즘 설계를 통해 시스템의 부하를 줄이는 과정에서 즐거움을 느낍니다.',
+        '3년차 백엔드 개발자로서 확장 가능한 분산 시스템 설계에 깊은 관심을 가지고 있습니다. Spring Boot와 AWS를 활용한 대규모 트래픽 처리 경험이 있으며, 코드 품질 향상을 위한 TDD 도입을 주도했습니다. 비즈니스 문제를 기술로 해결하는 과정에서 오는 성취감을 즐깁니다.',
     },
     techStacks: [
-      { category: 'Core', items: ['Java 17', 'Spring Boot 3.2', 'MySQL'] },
-      { category: 'Infrastructure', items: ['Redis', 'Docker', 'AWS EC2/S3'] },
+      {
+        category: 'Language',
+        items: ['Java 17', 'Kotlin', 'Python', 'TypeScript'],
+      },
+      {
+        category: 'Framework & Library',
+        items: ['Spring Boot 3', 'JPA/Hibernate', 'NestJS', 'Django'],
+      },
+      {
+        category: 'Infrastructure & DB',
+        items: [
+          'AWS (EC2, RDS, S3)',
+          'Docker',
+          'Kubernetes',
+          'MySQL',
+          'Redis',
+          'MongoDB',
+        ],
+      },
+      { category: 'Tools', items: ['Git', 'Jenkins', 'Jira', 'Postman'] },
     ],
     projects: [
       {
         id: '1',
-        title: "중고 거래 플랫폼 '당근마켓 클론'",
+        title: '이커머스 MSA 플랫폼 구축',
         role: 'Backend Lead',
-        techStack: 'WebSocket, Redis, Spring Data JPA',
-        period: '2024.08 - 2024.10',
+        techStack: 'Spring Boot, Spring Cloud, Kafka, Redis, MySQL',
+        period: '2025.01 - 진행 중',
+        isCurrent: true,
         type: '팀',
-        teamSize: 4,
+        teamSize: 6,
+        summary:
+          '기존 모놀리식 아키텍처를 마이크로서비스(MSA)로 전환하여 유연성과 확장성을 확보한 대규모 이커머스 프로젝트입니다.',
         roles: [
           {
-            title: '실시간 채팅 시스템 구현',
+            title: '주문/결제 서비스 분리 및 설계',
             description:
-              'WebSocket 및 STOMP 프로토콜을 활용하여 실시간 1:1 채팅 기능을 구현했습니다.\nRedis Pub/Sub을 도입하여 다중 서버 환경에서도 정합성 있는 메시지 전송을 보장했습니다.',
+              '주문 및 결제 도메인을 독립적인 마이크로서비스로 분리하여 배포 주기를 2주에서 3일로 단축했습니다.\nSaga 패턴을 적용하여 분산 트랜잭션의 데이터 정합성을 보장했습니다.',
           },
           {
-            title: '검색 성능 최적화',
+            title: '이벤트 기반 아키텍처 도입',
             description:
-              '자주 조회되는 검색어에 대해 Redis Caching을 적용하여 DB 부하를 40% 감소시키고 응답 속도를 개선했습니다.',
+              'Kafka를 활용한 비동기 이벤트 처리를 통해 주문 피크 타임의 시스템 부하를 50% 절감했습니다.',
           },
         ],
         achievements:
-          '일평균 활성 사용자 500명 달성 시뮬레이션 테스트 통과\nAPI 응답 속도 평균 200ms → 80ms 단축',
+          '일일 트래픽 10만 건 처리가 가능한 아키텍처 구축\nAPI 응답 속도 평균 150ms 이내 유지',
         troubleshooting: [
           {
-            title: '재고 차감 시 동시성 이슈 발생',
+            title: '선착순 쿠폰 발급 시 동시성 이슈',
             process:
-              '인기 상품 주문 시 다수의 트랜잭션이 동시에 재고 데이터에 접근하여 Deadlock 및 수량 불일치 현상이 발생했습니다.',
+              '이벤트 오픈 시 수천 건의 요청이 동시에 몰려 DB Lock으로 인한 타임아웃 및 초과 발급 문제가 발생했습니다.',
             result:
-              'Optimistic Lock(낙관적 락)을 적용하여 데이터 정합성을 보장하고, 충돌 발생 시 비즈니스 로직 레벨에서 재시도를 처리하여 사용자 경험을 유지했습니다.',
+              'Redis Lua Script를 활용하여 원자성(Atomicity)을 보장하고, 큐(Queue)를 도입하여 트래픽을 순차적으로 처리함으로써 문제를 해결했습니다.',
           },
         ],
-        summary:
-          '사용자 간의 원활한 중고 거래를 지원하는 웹 서비스 개발 프로젝트입니다.',
         links: [
           { label: 'GitHub', url: '#' },
-          { label: 'Portfolio / Demo', url: '#' },
+          { label: 'Tech Blog', url: '#' },
         ],
       },
       {
         id: '2',
-        title: '개인 일정 관리 API 서버',
-        role: 'Individual Project',
-        techStack: 'Spring Security, JWT, JUnit5',
-        period: '2024.03 - 2024.06',
+        title: '실시간 협업 화이트보드 서비스',
+        role: 'Full Stack Developer',
+        techStack: 'Node.js, Socket.io, React, Canvas API',
+        period: '2024.06 - 2024.12',
+        isCurrent: false,
         type: '개인',
+        summary:
+          'Websocket을 활용하여 다수의 사용자가 동시에 그림을 그리고 채팅할 수 있는 웹 애플리케이션입니다.',
         roles: [
           {
-            title: '인증/인가 보안 시스템 구축',
+            title: '실시간 동기화 구현',
             description:
-              'Spring Security와 JWT를 활용하여 Stateless한 인증 시스템을 구축하고, Refresh Token Rotation 방식을 적용하여 보안성을 강화했습니다.',
+              'Socket.io를 이용하여 드로잉 데이터를 30ms 이내의 레이턴시로 전송하여 매끄러운 사용자 경험을 제공했습니다.',
           },
           {
-            title: '테스트 주도 개발(TDD) 적용',
+            title: '데이터 최적화',
             description:
-              'JUnit5를 활용하여 80% 이상의 단위 테스트 커버리지를 달성하고, RestDocs를 통해 API 문서를 자동화했습니다.',
+              '화이트보드 스냅샷 저장을 위해 브라우저 Canvas 데이터를 압축하고, RLE 알고리즘을 적용하여 저장 용량을 60% 줄였습니다.',
           },
         ],
-        achievements: 'GitHub Star 50개 달성\n오픈 소스 기여 경험 확보',
+        achievements:
+          '개인 기술 블로그 포스팅 5회 작성 및 공유\nGitHub Stars 120개 달성',
         troubleshooting: [],
-        summary:
-          'JWT 인증 기반의 보안성이 강화된 개인 일정 관리 RESTful API 서버입니다.',
         links: [
+          { label: 'Demo', url: '#' },
           { label: 'GitHub', url: '#' },
-          { label: 'API Docs', url: '#' },
         ],
       },
     ],
     workExperiences: [
       {
         id: '1',
-        company: '테크 스타트업 (Tech Startup)',
+        company: '클라우드 솔루션 (Cloud Solutions)',
         position: 'Backend Developer',
-        period: '2023.01 - 2024.02',
-        isCurrent: false,
-        location: 'Seoul (Hybrid)',
-        techStack: 'Node.js, Express, PostgreSQL',
-        subDescription:
-          '시리즈 A 단계의 핀테크 스타트업에서 결제 모듈 개발 담당',
+        period: '2024.01 - 재직 중',
+        isCurrent: true,
+        subDescription: '기업용 SaaS 클라우드 모니터링 솔루션 개발',
+        techStack: 'Kotlin, Spring Boot, Elasticsearch, Grafana',
         roles: [
           {
-            title: '레거시 결제 시스템 마이그레이션',
+            title: '로그 수집 파이프라인 구축',
             description:
-              '기존 PHP 기반의 결제 모듈을 Node.js로 전환하여 트랜잭션 처리 속도 30% 개선\nMSA 전환을 위한 결제 서비스 분리 설계 및 구현',
+              '대용량 로그 데이터를 실시간으로 수집하고 분석하기 위해 Logstash와 Elasticsearch 클러스터를 구축/운영했습니다.\n기존 대비 검색 속도를 10배 이상 향상시켰습니다.',
           },
           {
-            title: '어드민 대시보드 API 설계',
+            title: '알림 시스템 고도화',
             description:
-              '사내 운영팀을 위한 통합 어드민 대시보드 API 설계 및 개발\n복잡한 쿼리 최적화를 통해 데이터 조회 속도 개선',
+              '장애 발생 시 담당자에게 즉시 알림을 발송하는 멀티 채널(Slack, Email, SMS) 알림 시스템을 재설계했습니다.',
           },
         ],
         achievements:
-          '입사 3개월 만에 핵심 결제 로직 리팩토링 주도\n사내 기술 블로그 작성으로 엔지니어링 문화 기여',
+          '2024년 상반기 우수 사원 표창\n서비스 가용성(SLA) 99.99% 달성 기여',
       },
       {
         id: '2',
-        company: 'OO 카페 매니저',
-        position: 'Store Manager',
-        period: '2021.05 - 2022.12',
-        location: 'Seoul',
+        company: '넥스트 스타트업',
+        position: 'Junior Developer',
+        period: '2022.03 - 2023.12',
         isCurrent: false,
-        subDescription: '매장 운영 총괄 및 고객 서비스 관리',
+        subDescription: 'O2O 배달 플랫폼 백엔드 개발',
+        techStack: 'Python, Django Rest Framework, AWS',
         roles: [
           {
-            title: '매장 운영 효율화',
+            title: 'API 성능 개선',
             description:
-              '재고 관리 프로세스 개선으로 월 평균 재고 오차율 15% → 2% 감소\n파트타이머 10명 스케줄 관리 및 교육 담당',
+              'N+1 문제를 해결하고 DB 인덱싱을 최적화하여 메인 홈 화면 API 로딩 속도를 3초에서 0.5초로 단축했습니다.',
           },
         ],
-        achievements: '2022년 최우수 매장 선정',
+        achievements:
+          '초기 멤버로서 서비스 런칭부터 사용자 1만 명 달성까지 기여',
       },
     ],
     educations: [
       {
         id: '1',
-        school: 'OO대학교',
-        major: '컴퓨터공학과 졸업 예정 (학점 4.1/4.5)',
-        period: '2018.03 - 2025.02',
+        organization: '스파르타 코딩클럽',
+        major: '내일배움캠프 Node.js 심화 트랙 (최우수 수료)',
+        period: '2024.08 - 2024.12',
+        isCurrent: false,
+        description:
+          '약 5개월간의 몰입형 부트캠프 과정을 통해 현업 수준의 프로젝트 협업 방식을 익혔습니다.\n최종 프로젝트에서 팀장을 맡아 리더십을 발휘하고 최우수상(1등)을 수상했습니다.',
+      },
+      {
+        id: '2',
+        organization: '한국대학교',
+        major: '컴퓨터공학과 (학점 4.2/4.5)',
+        period: '2016.03 - 2022.02',
+        isCurrent: false,
+        description:
+          '자료구조, 운영체제, 네트워크 등 CS 전공 지식을 탄탄히 다졌습니다.\n알고리즘 소모임 회장으로 활동하며 교내 알고리즘 대회 대상을 수상했습니다.',
       },
     ],
   },

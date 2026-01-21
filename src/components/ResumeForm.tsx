@@ -428,6 +428,8 @@ export function ResumeForm() {
                         updateProjects(newProjects);
                       }}
                       label=''
+                      currentText='진행 중'
+                      checkboxLabel='현재 진행중'
                     />
                   </div>
                   <div className='space-y-1'>
@@ -878,6 +880,8 @@ export function ResumeForm() {
                       updateWorkExperiences(newExps);
                     }}
                     label=''
+                    currentText='재직 중'
+                    checkboxLabel='현재 재직중'
                   />
                 </div>
 
@@ -1108,6 +1112,8 @@ export function ResumeForm() {
                         updateEducations(newEdus);
                       }}
                       label=''
+                      currentText='진행 중'
+                      checkboxLabel='현재 진행중'
                     />
                   </div>
                 </div>
