@@ -9,7 +9,7 @@ export interface Project {
   summary?: string;
   type?: '개인' | '팀';
   teamSize?: number;
-  description: string[];
+  responsibilities: { group: string; content: string }[];
   links?: { label: string; url: string }[];
 }
 
@@ -84,11 +84,22 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         role: 'Backend Lead',
         techStack: 'WebSocket, Redis, Spring Data JPA',
         period: '2024.08 - 2024.10',
-        description: [
-          '실시간 채팅 기능을 위한 WebSocket 및 STOMP 프로토콜 구현',
-          'Redis를 활용한 최근 검색어 및 캐싱 처리로 DB 부하 40% 감소',
-          'Troubleshooting: 동시성 이슈 발생 시 Optimistic Lock을 적용하여 상품 주문 데이터 정합성 해결',
+        type: '팀',
+        teamSize: 4,
+        responsibilities: [
+          {
+            group: '주요 기능 개발',
+            content:
+              '실시간 채팅 기능을 위한 WebSocket 및 STOMP 프로토콜 구현\nRedis를 활용한 최근 검색어 및 캐싱 처리로 DB 부하 40% 감소',
+          },
+          {
+            group: 'Troubleshooting',
+            content:
+              '문제: 재고 차감 시 동시성 이슈로 인한 데이터 불일치 발생\n분석: 다수의 트랜잭션이 동시에 재고 데이터에 접근\n해결: Optimistic Lock을 적용하여 데이터 정합성 보장 및 성능 저하 최소화',
+          },
         ],
+        summary:
+          '사용자 간의 원활한 중고 거래를 지원하는 웹 서비스 개발 프로젝트입니다.',
         links: [
           { label: 'GitHub', url: '#' },
           { label: 'Portfolio / Demo', url: '#' },
@@ -100,10 +111,16 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         role: 'Individual Project',
         techStack: 'Spring Security, JWT, JUnit5',
         period: '2024.03 - 2024.06',
-        description: [
-          'Spring Security + JWT를 이용한 인증 및 인가 처리',
-          'JUnit5 기반의 단위 테스트 작성 (테스트 커버리지 80% 달성)',
+        type: '개인',
+        responsibilities: [
+          {
+            group: '주요 기능 개발',
+            content:
+              'Spring Security + JWT를 이용한 인증 및 인가 처리\nJUnit5 기반의 단위 테스트 작성 (테스트 커버리지 80% 달성)',
+          },
         ],
+        summary:
+          'JWT 인증 기반의 보안성이 강화된 개인 일정 관리 RESTful API 서버입니다.',
         links: [
           { label: 'GitHub', url: '#' },
           { label: 'API Docs', url: '#' },

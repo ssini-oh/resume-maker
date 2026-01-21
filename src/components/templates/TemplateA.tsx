@@ -137,49 +137,50 @@ export function TemplateA() {
             <div className='space-y-10'>
               {projects.map((project) => (
                 <div key={project.id}>
-                  <div className='flex flex-col sm:flex-row justify-between items-start gap-2 mb-3'>
-                    <div>
-                      <h3 className='text-lg font-bold text-slate-800'>
-                        {project.title}
-                      </h3>
-                      <p className='text-sm text-blue-600 font-semibold mb-1'>
-                        {project.role} | {project.techStack}
-                        {(project.type || project.teamSize) && (
-                          <span className='ml-2 text-slate-400 font-normal'>
-                            (
-                            {project.type === '팀'
-                              ? `팀 프로젝트 / ${project.teamSize}명`
-                              : '개인 프로젝트'}
-                            )
-                          </span>
-                        )}
-                      </p>
+                  <div className='flex flex-col items-start mb-1'>
+                    <div className='flex justify-between items-start w-full'>
+                      <span className='text-[10px] px-1.5 py-0.5 rounded border mb-1 bg-blue-50 text-blue-600 border-blue-200'>
+                        {project.type === '팀'
+                          ? `팀 프로젝트 (${project.teamSize}명)`
+                          : '개인 프로젝트'}
+                      </span>
+                      <span className='text-[10px] text-slate-500 bg-slate-100 px-2 py-1 rounded whitespace-nowrap ml-2'>
+                        {project.period}
+                      </span>
                     </div>
-                    <span className='text-sm text-slate-500 font-medium bg-slate-100 px-2 py-1 rounded whitespace-nowrap mt-1'>
-                      {project.period}
-                    </span>
+                    <h3 className='text-lg font-bold text-slate-800 break-keep'>
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <div className='mb-3'>
+                    <div className='text-sm text-blue-600 font-medium'>
+                      {project.techStack}
+                    </div>
                   </div>
 
                   {project.summary && (
-                    <p className='text-sm text-slate-600 mb-3 font-medium bg-slate-50 p-2 rounded border-l-2 border-slate-200'>
+                    <div className='p-3 rounded-lg bg-slate-50 text-sm text-slate-600 mb-4 leading-relaxed break-keep border border-slate-100'>
                       {project.summary}
-                    </p>
+                    </div>
                   )}
 
                   {project.links && project.links.length > 0 && (
-                    <div className='flex flex-wrap gap-3 mb-4 no-print'>
+                    <div className='flex flex-wrap gap-2 mb-4 no-print'>
                       {project.links.map((link, i) => (
                         <a
                           key={i}
                           href={link.url}
-                          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold rounded border transition-colors ${
                             link.label.toLowerCase() === 'github'
-                              ? 'bg-slate-800 text-white hover:bg-slate-700'
-                              : 'border border-slate-300 text-slate-700 hover:bg-slate-50'
+                              ? 'bg-slate-800 text-white border-slate-800 hover:bg-slate-700'
+                              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                           }`}
                         >
                           {link.label.toLowerCase() === 'github' && (
-                            <Github className='w-3.5 h-3.5' />
+                            <Github className='w-3 h-3' />
                           )}
                           {link.label}
                         </a>
@@ -187,11 +188,31 @@ export function TemplateA() {
                     </div>
                   )}
 
-                  <ul className='list-disc list-outside ml-5 text-slate-600 space-y-2 text-sm'>
-                    {project.description.map((desc, i) => (
-                      <li key={i}>{desc}</li>
+                  <div className='space-y-3'>
+                    {project.responsibilities?.map((resp, i) => (
+                      <div key={i}>
+                        {resp.group && (
+                          <div className='text-sm font-bold text-slate-700 mb-1 flex items-center gap-2'>
+                            <span className='w-1 h-1 rounded-full bg-slate-400'></span>
+                            {resp.group}
+                          </div>
+                        )}
+                        <ul className='list-disc list-inside ml-2 text-slate-600 space-y-1 text-sm'>
+                          {(resp.content || '')
+                            .split('\n')
+                            .filter((line) => line.trim() !== '')
+                            .map((line, j) => (
+                              <li
+                                key={j}
+                                className='leading-relaxed pl-1 -indent-1'
+                              >
+                                {line}
+                              </li>
+                            ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>

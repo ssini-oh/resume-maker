@@ -586,53 +586,74 @@ export function ResumeForm() {
                   </div>
                 </div>
 
-                {/* Project Descriptions (Bullet points) */}
-                <div className='space-y-2'>
+                {/* Responsibilities (Group + Content Editor) */}
+                <div className='space-y-3'>
                   <label className='text-xs font-bold text-slate-500 flex justify-between items-center'>
-                    상세 설명 (성과 및 핵심 기능)
+                    상세 업무 및 성과 (Responsibilities)
                     <button
                       onClick={() => {
                         const newProjects = [...data.projects];
-                        newProjects[idx].description = [
-                          ...project.description,
-                          '',
+                        newProjects[idx].responsibilities = [
+                          ...(project.responsibilities || []),
+                          { group: '', content: '' },
                         ];
                         updateProjects(newProjects);
                       }}
                       className='text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1'
                     >
-                      <Plus size={12} /> 추가
+                      <Plus size={12} /> 그룹 추가
                     </button>
                   </label>
-                  <div className='space-y-2'>
-                    {project.description.map((desc, dIdx) => (
-                      <div key={dIdx} className='flex gap-2 items-start'>
+                  <div className='space-y-3'>
+                    {(project.responsibilities || []).map((resp, rIdx) => (
+                      <div
+                        key={rIdx}
+                        className='p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2'
+                      >
+                        <div className='flex justify-between items-center'>
+                          <input
+                            className='w-1/2 p-2 border border-slate-200 rounded text-sm font-bold bg-white focus:border-[var(--border-focus)] outline-none'
+                            placeholder='그룹명 (예: 주요 기능 개발)'
+                            value={resp.group}
+                            onChange={(e) => {
+                              const newProjects = [...data.projects];
+                              const responsibilities = [
+                                ...newProjects[idx].responsibilities,
+                              ];
+                              responsibilities[rIdx].group = e.target.value;
+                              newProjects[idx].responsibilities =
+                                responsibilities;
+                              updateProjects(newProjects);
+                            }}
+                          />
+                          <button
+                            onClick={() => {
+                              const newProjects = [...data.projects];
+                              newProjects[idx].responsibilities = newProjects[
+                                idx
+                              ].responsibilities.filter((_, i) => i !== rIdx);
+                              updateProjects(newProjects);
+                            }}
+                            className='text-slate-400 hover:text-red-500'
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
                         <textarea
-                          className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[60px]'
-                          placeholder='작업 내용 및 성과를 입력하세요.'
-                          value={desc}
+                          className='w-full p-2 border border-slate-200 rounded focus:border-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[80px] leading-relaxed resize-y'
+                          placeholder='- 상세 내용을 입력하세요.&#13;&#10;- 줄바꿈 시 자동으로 글머리 기호가 적용됩니다.'
+                          value={resp.content}
                           onChange={(e) => {
                             const newProjects = [...data.projects];
-                            const descriptions = [
-                              ...newProjects[idx].description,
+                            const responsibilities = [
+                              ...newProjects[idx].responsibilities,
                             ];
-                            descriptions[dIdx] = e.target.value;
-                            newProjects[idx].description = descriptions;
+                            responsibilities[rIdx].content = e.target.value;
+                            newProjects[idx].responsibilities =
+                              responsibilities;
                             updateProjects(newProjects);
                           }}
                         />
-                        <button
-                          onClick={() => {
-                            const newProjects = [...data.projects];
-                            newProjects[idx].description = newProjects[
-                              idx
-                            ].description.filter((_, i) => i !== dIdx);
-                            updateProjects(newProjects);
-                          }}
-                          className='p-2 text-slate-400 hover:text-red-500 mt-1'
-                        >
-                          <Trash2 size={14} />
-                        </button>
                       </div>
                     ))}
                   </div>
@@ -648,7 +669,9 @@ export function ResumeForm() {
                   role: '',
                   techStack: '',
                   period: '',
-                  description: [''],
+                  type: '개인' as const,
+                  teamSize: 1,
+                  responsibilities: [],
                   links: [],
                 };
                 updateProjects([...data.projects, newProject]);
