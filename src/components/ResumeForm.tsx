@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import ProgressBar from './ui/ProgressBar';
+import PeriodInput from './ui/PeriodInput';
 
 export function ResumeForm() {
   const {
@@ -413,15 +414,20 @@ export function ResumeForm() {
                     <label className='text-xs font-bold text-slate-500'>
                       진행 기간
                     </label>
-                    <input
-                      className='w-full p-2 border rounded-md bg-white'
-                      placeholder='2024.01 - 2024.03'
+                    <PeriodInput
                       value={project.period}
-                      onChange={(e) => {
+                      onChange={(val) => {
                         const newProjects = [...data.projects];
-                        newProjects[idx].period = e.target.value;
+                        newProjects[idx].period = val;
                         updateProjects(newProjects);
                       }}
+                      isCurrent={project.isCurrent}
+                      onCurrentChange={(checked) => {
+                        const newProjects = [...data.projects];
+                        newProjects[idx].isCurrent = checked;
+                        updateProjects(newProjects);
+                      }}
+                      label=''
                     />
                   </div>
                   <div className='space-y-1'>
@@ -858,33 +864,21 @@ export function ResumeForm() {
                   <label className='text-xs font-bold text-slate-500'>
                     재직 기간
                   </label>
-                  <div className='flex gap-2 items-center'>
-                    <input
-                      className='flex-1 p-2 border rounded-md bg-white'
-                      placeholder='2021.05 - 2022.12'
-                      value={exp.period}
-                      onChange={(e) => {
-                        const newExps = [...data.workExperiences];
-                        newExps[idx].period = e.target.value;
-                        updateWorkExperiences(newExps);
-                      }}
-                    />
-                    <label className='flex items-center gap-2 cursor-pointer'>
-                      <input
-                        type='checkbox'
-                        className='w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500'
-                        checked={exp.isCurrent || false}
-                        onChange={(e) => {
-                          const newExps = [...data.workExperiences];
-                          newExps[idx].isCurrent = e.target.checked;
-                          updateWorkExperiences(newExps);
-                        }}
-                      />
-                      <span className='text-xs text-slate-600 font-medium'>
-                        재직 중
-                      </span>
-                    </label>
-                  </div>
+                  <PeriodInput
+                    value={exp.period}
+                    onChange={(val) => {
+                      const newExps = [...data.workExperiences];
+                      newExps[idx].period = val;
+                      updateWorkExperiences(newExps);
+                    }}
+                    isCurrent={exp.isCurrent}
+                    onCurrentChange={(checked) => {
+                      const newExps = [...data.workExperiences];
+                      newExps[idx].isCurrent = checked;
+                      updateWorkExperiences(newExps);
+                    }}
+                    label=''
+                  />
                 </div>
 
                 <div className='space-y-1'>
@@ -1100,15 +1094,20 @@ export function ResumeForm() {
                     <label className='text-xs font-bold text-slate-500'>
                       기간 (Period)
                     </label>
-                    <input
-                      className='w-full p-2 border rounded-md bg-white'
-                      placeholder='2018.03 - 2024.02'
+                    <PeriodInput
                       value={edu.period}
-                      onChange={(e) => {
+                      onChange={(val) => {
                         const newEdus = [...data.educations];
-                        newEdus[idx].period = e.target.value;
+                        newEdus[idx].period = val;
                         updateEducations(newEdus);
                       }}
+                      isCurrent={edu.isCurrent}
+                      onCurrentChange={(checked) => {
+                        const newEdus = [...data.educations];
+                        newEdus[idx].isCurrent = checked;
+                        updateEducations(newEdus);
+                      }}
+                      label=''
                     />
                   </div>
                 </div>
