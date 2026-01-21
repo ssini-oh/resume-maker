@@ -257,12 +257,7 @@ export function TemplateA() {
                         </h4>
                         <div className='space-y-4'>
                           {project.troubleshooting.map((ts, i) => (
-                            <div
-                              key={i}
-                              className='group relative pl-4 border-l-2 border-slate-200 hover:border-slate-400 transition-colors duration-300'
-                            >
-                              <div className='absolute -left-[5px] top-0 w-2 h-2 rounded-full bg-slate-200 group-hover:bg-slate-400 transition-colors duration-300' />
-
+                            <div key={i} className='group relative pl-2'>
                               <h5 className='text-sm font-bold text-slate-900 mb-2'>
                                 {ts.title}
                               </h5>
