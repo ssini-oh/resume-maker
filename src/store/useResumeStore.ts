@@ -26,9 +26,13 @@ export interface Education {
 export interface Experience {
   id: string;
   company: string;
-  role: string;
+  position: string;
   period: string;
-  description: string;
+  isCurrent?: boolean;
+  subDescription?: string; // 한줄 소개
+  techStack?: string; // optional
+  roles: { title: string; description: string }[];
+  achievements: string;
 }
 
 export interface TechStack {
@@ -151,11 +155,45 @@ export const useResumeStore = create<ResumeStore>((set) => ({
     workExperiences: [
       {
         id: '1',
+        company: '테크 스타트업 (Tech Startup)',
+        position: 'Backend Developer',
+        period: '2023.01 - 2024.02',
+        isCurrent: false,
+        location: 'Seoul (Hybrid)',
+        techStack: 'Node.js, Express, PostgreSQL',
+        subDescription:
+          '시리즈 A 단계의 핀테크 스타트업에서 결제 모듈 개발 담당',
+        roles: [
+          {
+            title: '레거시 결제 시스템 마이그레이션',
+            description:
+              '기존 PHP 기반의 결제 모듈을 Node.js로 전환하여 트랜잭션 처리 속도 30% 개선\nMSA 전환을 위한 결제 서비스 분리 설계 및 구현',
+          },
+          {
+            title: '어드민 대시보드 API 설계',
+            description:
+              '사내 운영팀을 위한 통합 어드민 대시보드 API 설계 및 개발\n복잡한 쿼리 최적화를 통해 데이터 조회 속도 개선',
+          },
+        ],
+        achievements:
+          '입사 3개월 만에 핵심 결제 로직 리팩토링 주도\n사내 기술 블로그 작성으로 엔지니어링 문화 기여',
+      },
+      {
+        id: '2',
         company: 'OO 카페 매니저',
-        role: '매니저',
+        position: 'Store Manager',
         period: '2021.05 - 2022.12',
-        description:
-          '매장 운영 총괄 및 재고 관리 프로세스 개선. 주문 데이터 기록 방식 변경으로 월 평균 재고 오차율 15%에서 2%로 감소.',
+        location: 'Seoul',
+        isCurrent: false,
+        subDescription: '매장 운영 총괄 및 고객 서비스 관리',
+        roles: [
+          {
+            title: '매장 운영 효율화',
+            description:
+              '재고 관리 프로세스 개선으로 월 평균 재고 오차율 15% → 2% 감소\n파트타이머 10명 스케줄 관리 및 교육 담당',
+          },
+        ],
+        achievements: '2022년 최우수 매장 선정',
       },
     ],
     educations: [

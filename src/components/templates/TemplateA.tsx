@@ -304,23 +304,105 @@ export function TemplateA() {
                 </h2>
                 <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
               </div>
-              <div className='space-y-6'>
+              <div className='space-y-10'>
                 {workExperiences.map((exp) => (
-                  <div
-                    key={exp.id}
-                    className='border-l-2 border-slate-200 pl-4 py-1'
-                  >
-                    <div className='flex justify-between items-start mb-1'>
-                      <h3 className='text-base font-bold text-slate-800 italic'>
-                        {exp.company} ({exp.role})
-                      </h3>
-                      <span className='text-sm text-slate-500'>
-                        {exp.period}
-                      </span>
+                  <div key={exp.id}>
+                    <div className='flex flex-col items-start mb-1'>
+                      <div className='flex justify-between items-start w-full'>
+                        <div className='flex items-center gap-2'>
+                          <h3 className='text-lg font-bold text-slate-800 break-keep'>
+                            {exp.company}
+                          </h3>
+                          {exp.isCurrent && (
+                            <span className='text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded font-bold border border-green-200'>
+                              Current
+                            </span>
+                          )}
+                        </div>
+                        <span className='text-[10px] text-slate-500 bg-slate-100 px-2 py-1 rounded whitespace-nowrap ml-2'>
+                          {exp.period}
+                        </span>
+                      </div>
+                      <div className='text-md font-semibold text-blue-600 mb-1'>
+                        {exp.position}
+                      </div>
                     </div>
-                    <p className='text-sm text-slate-600 leading-relaxed whitespace-pre-wrap'>
-                      {exp.description}
-                    </p>
+
+                    <div className='flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500 mb-3 items-center'>
+                      {exp.techStack && (
+                        <div className='flex items-center gap-1'>
+                          <span className='w-1.5 h-1.5 rounded-full bg-slate-300'></span>
+                          <span className='bg-slate-50 px-1.5 py-0.5 rounded border border-slate-100 text-xs'>
+                            {exp.techStack}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    {exp.subDescription && (
+                      <div className='p-3 rounded-lg bg-slate-50 text-sm text-slate-600 mb-4 leading-relaxed break-keep border border-slate-100'>
+                        {exp.subDescription}
+                      </div>
+                    )}
+
+                    {/* Roles */}
+                    {exp.roles && exp.roles.length > 0 && (
+                      <div className='mb-6'>
+                        <h4 className='text-sm font-bold text-slate-900 mb-3 flex items-center gap-2'>
+                          <div className='w-1 h-4 bg-slate-800 rounded-full'></div>
+                          주요 업무
+                        </h4>
+                        <div className='space-y-4'>
+                          {exp.roles.map((role, i) => (
+                            <div key={i} className='pl-2'>
+                              <div className='text-sm font-bold text-slate-800 mb-1.5'>
+                                {role.title}
+                              </div>
+                              <ul className='list-none text-slate-600 space-y-1.5 text-sm m-0 p-0'>
+                                {(role.description || '')
+                                  .split('\n')
+                                  .filter((line) => line.trim() !== '')
+                                  .map((line, j) => (
+                                    <li
+                                      key={j}
+                                      className='flex items-start gap-2 leading-relaxed'
+                                    >
+                                      <span className='mt-1.5 w-1 h-1 bg-slate-400 rounded-full shrink-0' />
+                                      <span>{line}</span>
+                                    </li>
+                                  ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Achievements */}
+                    {exp.achievements && (
+                      <div className='mb-4'>
+                        <h4 className='text-sm font-bold text-blue-700 mb-3 flex items-center gap-2'>
+                          <div className='w-1 h-4 bg-blue-600 rounded-full'></div>
+                          주요 성과
+                        </h4>
+                        <div className='bg-blue-50/50 rounded-lg p-4 border border-blue-100/50'>
+                          <ul className='list-none text-slate-700 space-y-2 text-sm m-0 p-0'>
+                            {(exp.achievements || '')
+                              .split('\n')
+                              .filter((line) => line.trim() !== '')
+                              .map((line, j) => (
+                                <li
+                                  key={j}
+                                  className='flex items-start gap-2 leading-relaxed font-medium'
+                                >
+                                  <span className='mt-1.5 w-1 h-1 bg-blue-500 rounded-full shrink-0' />
+                                  {line}
+                                </li>
+                              ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
