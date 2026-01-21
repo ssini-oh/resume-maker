@@ -788,6 +788,7 @@ export function ResumeForm() {
       </section>
 
       {/* Experience Section */}
+      {/* Experience Section */}
       <section className='bg-white p-6 rounded-xl shadow-sm border border-slate-100'>
         <div
           className='flex justify-between items-center mb-6 cursor-pointer group'
@@ -804,8 +805,225 @@ export function ResumeForm() {
           />
         </div>
         {expandedSection === 'experience' && (
-          <div className='text-center py-8 text-sm text-slate-400 bg-slate-50/50 rounded-xl border border-dashed border-slate-200'>
-            경력 섹션은 곧 구현될 예정입니다.
+          <div className='space-y-6'>
+            {data.workExperiences.map((exp, idx) => (
+              <div
+                key={exp.id}
+                className='p-4 border rounded-lg bg-slate-50/50 space-y-4 relative group'
+              >
+                <button
+                  onClick={() => {
+                    updateWorkExperiences(
+                      data.workExperiences.filter((e) => e.id !== exp.id),
+                    );
+                  }}
+                  className='absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors'
+                  title='경력 삭제'
+                >
+                  <Trash2 size={18} />
+                </button>
+
+                <div className='grid grid-cols-2 gap-4'>
+                  <div className='space-y-1'>
+                    <label className='text-xs font-bold text-[var(--text-secondary)]'>
+                      회사명 <span className='text-[var(--error)]'>*</span>
+                    </label>
+                    <input
+                      className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white'
+                      value={exp.company}
+                      onChange={(e) => {
+                        const newExps = [...data.workExperiences];
+                        newExps[idx].company = e.target.value;
+                        updateWorkExperiences(newExps);
+                      }}
+                    />
+                  </div>
+                  <div className='space-y-1'>
+                    <label className='text-xs font-bold text-slate-500'>
+                      직무 (Position)
+                    </label>
+                    <input
+                      className='w-full p-2 border rounded-md bg-white'
+                      value={exp.position}
+                      onChange={(e) => {
+                        const newExps = [...data.workExperiences];
+                        newExps[idx].position = e.target.value;
+                        updateWorkExperiences(newExps);
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    재직 기간
+                  </label>
+                  <div className='flex gap-2 items-center'>
+                    <input
+                      className='flex-1 p-2 border rounded-md bg-white'
+                      placeholder='2021.05 - 2022.12'
+                      value={exp.period}
+                      onChange={(e) => {
+                        const newExps = [...data.workExperiences];
+                        newExps[idx].period = e.target.value;
+                        updateWorkExperiences(newExps);
+                      }}
+                    />
+                    <label className='flex items-center gap-2 cursor-pointer'>
+                      <input
+                        type='checkbox'
+                        className='w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500'
+                        checked={exp.isCurrent || false}
+                        onChange={(e) => {
+                          const newExps = [...data.workExperiences];
+                          newExps[idx].isCurrent = e.target.checked;
+                          updateWorkExperiences(newExps);
+                        }}
+                      />
+                      <span className='text-xs text-slate-600 font-medium'>
+                        재직 중
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    사용 기술 (Tech Stack)
+                  </label>
+                  <input
+                    className='w-full p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white'
+                    placeholder='Node.js, Express, PostgreSQL'
+                    value={exp.techStack || ''}
+                    onChange={(e) => {
+                      const newExps = [...data.workExperiences];
+                      newExps[idx].techStack = e.target.value;
+                      updateWorkExperiences(newExps);
+                    }}
+                  />
+                </div>
+
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    간단 소개 (Sub Description)
+                  </label>
+                  <textarea
+                    className='w-full p-2 border rounded-md bg-white text-sm min-h-[60px]'
+                    placeholder='해당 경력에 대한 한 줄 요약 혹은 핵심 기여를 입력하세요.'
+                    value={exp.subDescription || ''}
+                    onChange={(e) => {
+                      const newExps = [...data.workExperiences];
+                      newExps[idx].subDescription = e.target.value;
+                      updateWorkExperiences(newExps);
+                    }}
+                  />
+                </div>
+
+                {/* Roles */}
+                <div className='space-y-3'>
+                  <label className='text-xs font-bold text-slate-500 flex justify-between items-center'>
+                    주요 업무 (Roles)
+                    <button
+                      onClick={() => {
+                        const newExps = [...data.workExperiences];
+                        newExps[idx].roles = [
+                          ...(exp.roles || []),
+                          { title: '', description: '' },
+                        ];
+                        updateWorkExperiences(newExps);
+                      }}
+                      className='text-blue-600 hover:text-blue-700 font-bold flex items-center gap-1'
+                    >
+                      <Plus size={12} /> 추가
+                    </button>
+                  </label>
+                  <div className='space-y-3'>
+                    {(exp.roles || []).map((role, rIdx) => (
+                      <div
+                        key={rIdx}
+                        className='p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2'
+                      >
+                        <div className='flex justify-between items-center'>
+                          <input
+                            className='w-[90%] p-2 border border-slate-200 rounded text-sm font-bold bg-white focus:border-[var(--border-focus)] outline-none'
+                            placeholder='업무 제목'
+                            value={role.title}
+                            onChange={(e) => {
+                              const newExps = [...data.workExperiences];
+                              const roles = [...newExps[idx].roles];
+                              roles[rIdx].title = e.target.value;
+                              newExps[idx].roles = roles;
+                              updateWorkExperiences(newExps);
+                            }}
+                          />
+                          <button
+                            onClick={() => {
+                              const newExps = [...data.workExperiences];
+                              newExps[idx].roles = newExps[idx].roles.filter(
+                                (_, i) => i !== rIdx,
+                              );
+                              updateWorkExperiences(newExps);
+                            }}
+                            className='text-slate-400 hover:text-red-500'
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                        <textarea
+                          className='w-full p-2 border border-slate-200 rounded focus:border-[var(--border-focus)] outline-none transition-all bg-white text-sm min-h-[60px] leading-relaxed resize-y'
+                          placeholder='- 상세 업무 내용을 입력하세요.'
+                          value={role.description}
+                          onChange={(e) => {
+                            const newExps = [...data.workExperiences];
+                            const roles = [...newExps[idx].roles];
+                            roles[rIdx].description = e.target.value;
+                            newExps[idx].roles = roles;
+                            updateWorkExperiences(newExps);
+                          }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Achievements */}
+                <div className='space-y-1'>
+                  <label className='text-xs font-bold text-slate-500'>
+                    주요 성과 (Achievements)
+                  </label>
+                  <textarea
+                    className='w-full p-2 border rounded-md bg-white text-sm min-h-[80px]'
+                    placeholder='주요 성과를 입력하세요.'
+                    value={exp.achievements || ''}
+                    onChange={(e) => {
+                      const newExps = [...data.workExperiences];
+                      newExps[idx].achievements = e.target.value;
+                      updateWorkExperiences(newExps);
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+
+            <button
+              onClick={() => {
+                const newExp = {
+                  id: Date.now().toString(),
+                  company: '새로운 회사',
+                  position: '',
+                  period: '',
+                  isCurrent: false,
+                  subDescription: '',
+                  techStack: '',
+                  roles: [],
+                  achievements: '',
+                };
+                updateWorkExperiences([...data.workExperiences, newExp]);
+              }}
+              className='w-full py-3 flex items-center justify-center gap-2 border-2 border-dashed rounded-md text-slate-500 hover:bg-slate-50 transition-colors'
+            >
+              <Plus size={18} /> 경력 추가
+            </button>
           </div>
         )}
       </section>
