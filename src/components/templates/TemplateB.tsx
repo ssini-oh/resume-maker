@@ -150,11 +150,18 @@ export function TemplateB() {
                   </p>
 
                   {exp.achievements && (
-                    <div className='mt-4 pl-4'>
-                      <p className='text-[13px] text-slate-700 font-medium leading-relaxed whitespace-pre-line'>
-                        <span className='text-blue-600 mr-2'>•</span>
-                        {exp.achievements}
-                      </p>
+                    <div className='mt-4 pl-4 space-y-2'>
+                      {exp.achievements
+                        .split('\n')
+                        .filter((line) => line.trim())
+                        .map((line, idx) => (
+                          <div key={idx} className='flex items-start gap-2.5'>
+                            <span className='bg-blue-600 mt-2 w-1.5 h-1.5 rounded-full shrink-0' />
+                            <p className='text-[13px] text-slate-700 font-medium leading-relaxed'>
+                              {line.trim()}
+                            </p>
+                          </div>
+                        ))}
                     </div>
                   )}
                 </div>
@@ -276,6 +283,32 @@ export function TemplateB() {
                           ))}
                         </ul>
                       </div>
+
+                      {/* Project Achievements */}
+                      {project.achievements && (
+                        <div className='space-y-4'>
+                          <h4 className='text-[10px] font-black text-emerald-600 uppercase tracking-widest flex items-center gap-2'>
+                            <span className='w-4 h-[1px] bg-emerald-600' />
+                            Key Achievements
+                          </h4>
+                          <div className='space-y-2 pl-4'>
+                            {project.achievements
+                              .split('\n')
+                              .filter((line) => line.trim())
+                              .map((line, idx) => (
+                                <div
+                                  key={idx}
+                                  className='flex items-start gap-2.5'
+                                >
+                                  <span className='bg-emerald-500 mt-2 w-1.5 h-1.5 rounded-full shrink-0' />
+                                  <p className='text-[13px] text-slate-700 font-medium leading-relaxed'>
+                                    {line.trim()}
+                                  </p>
+                                </div>
+                              ))}
+                          </div>
+                        </div>
+                      )}
 
                       {/* Troubleshooting */}
                       {project.troubleshooting &&
