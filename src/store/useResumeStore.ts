@@ -12,7 +12,13 @@ export interface Project {
   teamSize?: number;
   roles: { title: string; description: string }[];
   achievements: string;
-  troubleshooting: { title: string; process: string; result: string }[];
+  troubleshooting: {
+    title: string;
+    situation?: string; // S: 문제 상황
+    task?: string; // T: 해결 과제
+    action?: string; // A: 수행 내용
+    result?: string; // R: 결과 및 성과
+  }[];
   links?: { label: string; url: string }[];
 }
 
@@ -51,6 +57,7 @@ export interface ResumeData {
     github?: string;
     portfolio?: string;
     profileImage?: string;
+    links: { label: string; url: string; title?: string }[];
     summary: string;
   };
   techStacks: TechStack[];
@@ -77,8 +84,10 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       role: 'Backend Engineer',
       email: 'winter.kim@example.com',
       phone: '010-1234-5678',
-      github: 'github.com/winterkim',
-      portfolio: 'winterkim.dev',
+      links: [
+        { label: 'GitHub', url: 'github.com/winterkim' },
+        { label: 'Portfolio', url: 'winterkim.dev' },
+      ],
       summary:
         '3년차 백엔드 개발자로서 확장 가능한 분산 시스템 설계에 깊은 관심을 가지고 있습니다. Spring Boot와 AWS를 활용한 대규모 트래픽 처리 경험이 있으며, 코드 품질 향상을 위한 TDD 도입을 주도했습니다. 비즈니스 문제를 기술로 해결하는 과정에서 오는 성취감을 즐깁니다.',
     },
@@ -133,10 +142,13 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         troubleshooting: [
           {
             title: '선착순 쿠폰 발급 시 동시성 이슈',
-            process:
+            situation:
               '이벤트 오픈 시 수천 건의 요청이 동시에 몰려 DB Lock으로 인한 타임아웃 및 초과 발급 문제가 발생했습니다.',
+            task: 'DB 부하를 최소화하면서 100% 데이터 정합성을 보장하는 분산 락 시스템 구축',
+            action:
+              'Redis Lua Script를 활용하여 원자성(Atomicity)을 보장하고, 큐(Queue)를 도입하여 트래픽을 순차적으로 처리하도록 구현했습니다.',
             result:
-              'Redis Lua Script를 활용하여 원자성(Atomicity)을 보장하고, 큐(Queue)를 도입하여 트래픽을 순차적으로 처리함으로써 문제를 해결했습니다.',
+              '초당 3,000건 이상의 요청에서도 데이터 부정합 0건 달성 및 서비스 가용성 확보',
           },
         ],
         links: [
@@ -277,6 +289,10 @@ export const calculateCompletion = (data: ResumeData): number => {
     totalWeights += 1;
     if (pi[field as keyof typeof pi]) score += 1;
   });
+
+  // Social Links (included in Personal Info completion)
+  totalWeights += 1;
+  if (pi.links.length > 0) score += 1;
 
   // Tech Stacks (20%)
   totalWeights += 1;
