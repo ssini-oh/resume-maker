@@ -35,33 +35,33 @@ export default function Home() {
     <main className='h-screen flex flex-col bg-white overflow-hidden'>
       {/* Header Bar */}
       <header className='h-16 bg-white border-b border-slate-100 z-50 px-8 flex items-center justify-between no-print flex-shrink-0'>
-        <div className='flex items-center gap-6'>
-          <div className='flex items-center gap-2 pr-6 border-r border-slate-100'>
-            <LayoutPanelLeft className='text-blue-600' size={24} />
-            <span className='font-extrabold text-xl text-slate-900 tracking-tight'>
-              이력서 메이커
-            </span>
-          </div>
+        <div className='flex items-center gap-2'>
+          <LayoutPanelLeft className='text-blue-600' size={24} />
+          <span className='font-extrabold text-xl text-slate-900 tracking-tight'>
+            이력서 메이커
+          </span>
+        </div>
 
-          <div className='flex items-center gap-3'>
-            <span className='text-sm font-semibold text-slate-500'>템플릿</span>
+        <div className='flex items-center gap-4'>
+          <div className='flex items-center gap-3 mr-2 pr-4 border-r border-slate-100'>
+            <span className='text-xs font-bold text-slate-400 uppercase tracking-tight'>
+              템플릿
+            </span>
             <div className='relative'>
               <select
                 value={templateType}
                 onChange={(e) => setTemplateType(e.target.value as 'A' | 'B')}
-                className='appearance-none bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 py-2 pl-4 pr-10 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer transition-all'
+                className='appearance-none bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 py-1.5 pl-3 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer transition-all'
               >
                 <option value='A'>Type A (Modern Blue)</option>
                 <option value='B'>Type B (Preparing...)</option>
               </select>
-              <div className='absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none'>
-                <LayoutPanelLeft size={14} className='text-slate-400' />
+              <div className='absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none'>
+                <LayoutPanelLeft size={12} className='text-slate-400' />
               </div>
             </div>
           </div>
-        </div>
 
-        <div className='flex items-center gap-3'>
           <button
             onClick={handleDownload}
             className='flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md active:scale-95'
