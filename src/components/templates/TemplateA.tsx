@@ -293,14 +293,33 @@ export function TemplateA() {
                                     <span className='text-[10px] font-bold text-emerald-600 uppercase tracking-tighter'>
                                       결과 및 성과
                                     </span>
-                                    <div className='flex items-start gap-2'>
-                                      <span className='text-emerald-500 mt-1'>
-                                        •
-                                      </span>
+                                    {ts.result
+                                      .split('\n')
+                                      .filter((line) => line.trim()).length >
+                                    1 ? (
+                                      <div className='space-y-1'>
+                                        {ts.result
+                                          .split('\n')
+                                          .filter((line) => line.trim())
+                                          .map((line, idx) => (
+                                            <div
+                                              key={idx}
+                                              className='flex items-start gap-1.5'
+                                            >
+                                              <span className='text-emerald-500 shrink-0 mt-[2px] leading-none select-none'>
+                                                •
+                                              </span>
+                                              <p className='text-xs text-slate-800 font-bold leading-relaxed'>
+                                                {line.trim()}
+                                              </p>
+                                            </div>
+                                          ))}
+                                      </div>
+                                    ) : (
                                       <p className='text-xs text-slate-800 font-bold leading-relaxed'>
-                                        {ts.result}
+                                        {ts.result.trim()}
                                       </p>
-                                    </div>
+                                    )}
                                   </div>
                                 )}
                               </div>
