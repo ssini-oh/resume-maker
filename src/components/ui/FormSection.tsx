@@ -8,6 +8,7 @@ interface FormSectionProps {
   onToggle: () => void;
   children: React.ReactNode;
   className?: string;
+  dragHandle?: React.ReactNode;
 }
 
 export default function FormSection({
@@ -17,6 +18,7 @@ export default function FormSection({
   onToggle,
   children,
   className = '',
+  dragHandle,
 }: FormSectionProps) {
   return (
     <section
@@ -26,25 +28,32 @@ export default function FormSection({
           : 'hover:border-slate-300'
       } ${className}`}
     >
-      <div
-        className='flex justify-between items-center p-6 cursor-pointer group select-none'
-        onClick={onToggle}
-      >
-        <h2 className='text-lg font-bold text-slate-800 flex items-center gap-3 transition-colors group-hover:text-blue-600'>
-          {icon && (
-            <span className='text-slate-500 group-hover:text-blue-500 transition-colors'>
-              {icon}
-            </span>
-          )}
-          {title}
-        </h2>
-        <ChevronDown
-          className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${
-            isExpanded
-              ? 'rotate-180 text-blue-500'
-              : 'group-hover:text-slate-600'
-          }`}
-        />
+      <div className='flex items-center'>
+        {dragHandle && (
+          <div className='pl-4 text-slate-400 hover:text-slate-600 cursor-grab active:cursor-grabbing'>
+            {dragHandle}
+          </div>
+        )}
+        <div
+          className='flex-1 flex justify-between items-center p-6 cursor-pointer group select-none'
+          onClick={onToggle}
+        >
+          <h2 className='text-lg font-bold text-slate-800 flex items-center gap-3 transition-colors group-hover:text-blue-600'>
+            {icon && (
+              <span className='text-slate-500 group-hover:text-blue-500 transition-colors'>
+                {icon}
+              </span>
+            )}
+            {title}
+          </h2>
+          <ChevronDown
+            className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${
+              isExpanded
+                ? 'rotate-180 text-blue-500'
+                : 'group-hover:text-slate-600'
+            }`}
+          />
+        </div>
       </div>
 
       <div

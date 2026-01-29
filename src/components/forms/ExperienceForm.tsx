@@ -7,11 +7,13 @@ import ExperienceEntry from './entries/ExperienceEntry';
 interface ExperienceFormProps {
   isExpanded: boolean;
   onToggle: () => void;
+  dragHandle?: React.ReactNode;
 }
 
 export default function ExperienceForm({
   isExpanded,
   onToggle,
+  dragHandle,
 }: ExperienceFormProps) {
   const { data, updateWorkExperiences } = useResumeStore();
   const { workExperiences } = data;
@@ -47,6 +49,7 @@ export default function ExperienceForm({
       icon={<Briefcase className='w-5 h-5' />}
       isExpanded={isExpanded}
       onToggle={onToggle}
+      dragHandle={dragHandle}
     >
       <div className='space-y-6'>
         {workExperiences.map((exp, idx) => (

@@ -7,11 +7,13 @@ import ProjectEntry from './entries/ProjectEntry';
 interface ProjectFormProps {
   isExpanded: boolean;
   onToggle: () => void;
+  dragHandle?: React.ReactNode;
 }
 
 export default function ProjectForm({
   isExpanded,
   onToggle,
+  dragHandle,
 }: ProjectFormProps) {
   const { data, updateProjects } = useResumeStore();
   const { projects } = data;
@@ -49,6 +51,7 @@ export default function ProjectForm({
       icon={<FolderGit2 className='w-5 h-5' />}
       isExpanded={isExpanded}
       onToggle={onToggle}
+      dragHandle={dragHandle}
     >
       <div className='space-y-6'>
         {projects.map((project, idx) => (
