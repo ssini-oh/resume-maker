@@ -71,6 +71,21 @@ export function TemplateB() {
         </div>
       </header>
 
+      {/* Professional Summary */}
+      {personalInfo.summary && (
+        <section className='mb-16'>
+          <div className='flex items-baseline gap-4 mb-6'>
+            <h2 className='text-sm font-black text-slate-900 uppercase tracking-[0.2em] whitespace-nowrap'>
+              About Me
+            </h2>
+            <div className='h-[1px] w-full bg-slate-100' />
+          </div>
+          <p className='text-[15px] text-slate-600 leading-[1.8] font-medium max-w-4xl'>
+            {personalInfo.summary}
+          </p>
+        </section>
+      )}
+
       <div className='space-y-16'>
         {/* Core Competencies */}
         <section>
