@@ -267,43 +267,37 @@ export function TemplateA() {
                                 {ts.title}
                               </h5>
 
-                              <div className='space-y-3 ml-1'>
-                                {ts.situation && (
-                                  <div className='flex gap-2 text-xs leading-relaxed'>
-                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-slate-100 text-slate-500 shrink-0'>
-                                      S
+                              <div className='space-y-4 ml-1'>
+                                {(ts.situation || ts.task) && (
+                                  <div className='space-y-1.5'>
+                                    <span className='text-[10px] font-bold text-slate-400 uppercase tracking-tighter'>
+                                      문제 및 배경
                                     </span>
-                                    <p className='text-slate-600'>
-                                      {ts.situation}
+                                    <p className='text-xs text-slate-600 leading-relaxed'>
+                                      {ts.situation} {ts.task}
                                     </p>
                                   </div>
                                 )}
-                                {ts.task && (
-                                  <div className='flex gap-2 text-xs leading-relaxed'>
-                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-blue-50 text-blue-500 shrink-0'>
-                                      T
-                                    </span>
-                                    <p className='text-slate-600'>{ts.task}</p>
-                                  </div>
-                                )}
                                 {ts.action && (
-                                  <div className='flex gap-2 text-xs leading-relaxed'>
-                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-orange-50 text-orange-500 shrink-0'>
-                                      A
+                                  <div className='space-y-1.5'>
+                                    <span className='text-[10px] font-bold text-blue-500 uppercase tracking-tighter'>
+                                      해결책
                                     </span>
-                                    <p className='text-slate-600'>
+                                    <p className='text-xs text-slate-700 leading-relaxed'>
                                       {ts.action}
                                     </p>
                                   </div>
                                 )}
                                 {ts.result && (
-                                  <div className='flex gap-2 text-xs leading-relaxed'>
-                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-green-50 text-green-500 shrink-0'>
-                                      R
-                                    </span>
-                                    <p className='text-slate-700 font-medium'>
-                                      {ts.result}
-                                    </p>
+                                  <div className='bg-emerald-50/50 p-3 rounded-lg border border-emerald-100/50'>
+                                    <div className='space-y-1'>
+                                      <span className='text-[10px] font-bold text-emerald-600 uppercase tracking-tighter'>
+                                        결과 및 성과
+                                      </span>
+                                      <p className='text-xs text-slate-800 font-bold leading-relaxed'>
+                                        {ts.result}
+                                      </p>
+                                    </div>
                                   </div>
                                 )}
                               </div>
