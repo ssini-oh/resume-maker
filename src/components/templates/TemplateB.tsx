@@ -9,7 +9,6 @@ import {
   Linkedin,
   Twitter,
   Link as LinkIcon,
-  MapPin,
 } from 'lucide-react';
 
 export function TemplateB() {
@@ -20,24 +19,27 @@ export function TemplateB() {
   return (
     <div
       id='resume-content'
-      className='max-w-5xl mx-auto bg-white shadow-xl resume-container p-12 min-h-[1100px]'
+      className='max-w-5xl mx-auto bg-white shadow-xl resume-container p-16 min-h-[1100px] text-[#334155]'
     >
-      {/* Header - Centered & Professional */}
-      <header className='text-center mb-10 border-b-2 border-slate-900 pb-8'>
-        <h1 className='text-4xl font-extrabold text-slate-900 tracking-tight mb-3'>
+      {/* Premium Header */}
+      <header className='mb-16'>
+        <h1 className='text-5xl font-black text-slate-900 tracking-tighter mb-4'>
           {personalInfo.name}
         </h1>
-        <p className='text-xl font-bold text-blue-600 mb-4'>
-          {personalInfo.role}
-        </p>
+        <div className='flex items-center gap-3 mb-6'>
+          <span className='h-[1px] w-8 bg-blue-600' />
+          <p className='text-lg font-bold text-blue-600 tracking-wide uppercase italic'>
+            {personalInfo.role}
+          </p>
+        </div>
 
-        <div className='flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-600 font-medium'>
-          <div className='flex items-center gap-1.5'>
-            <Mail size={14} className='text-slate-400' />
+        <div className='flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-slate-500 font-medium border-t border-slate-100 pt-6'>
+          <div className='flex items-center gap-2'>
+            <Mail size={14} className='text-slate-300' />
             <span>{personalInfo.email}</span>
           </div>
-          <div className='flex items-center gap-1.5'>
-            <Phone size={14} className='text-slate-400' />
+          <div className='flex items-center gap-2'>
+            <Phone size={14} className='text-slate-300' />
             <span>{personalInfo.phone}</span>
           </div>
           {personalInfo.links.map((link, idx) => {
@@ -57,9 +59,9 @@ export function TemplateB() {
                 }
                 target='_blank'
                 rel='noopener noreferrer'
-                className='flex items-center gap-1.5 hover:text-blue-600 transition-colors'
+                className='flex items-center gap-2 hover:text-blue-600 transition-colors'
               >
-                <Icon size={14} className='text-slate-400' />
+                <Icon size={14} className='text-slate-300' />
                 <span>
                   {link.title || link.url.replace(/^https?:\/\//, '')}
                 </span>
@@ -69,26 +71,31 @@ export function TemplateB() {
         </div>
       </header>
 
-      <div className='space-y-10'>
-        {/* Core Competencies (Tech Stack) */}
+      <div className='space-y-16'>
+        {/* Core Competencies */}
         <section>
-          <h2 className='text-lg font-bold text-slate-900 mb-4 flex items-center gap-2'>
-            <span className='w-1.5 h-6 bg-slate-900 rounded-full' />
-            Core Competencies
-          </h2>
-          <div className='grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4'>
+          <div className='flex items-baseline gap-4 mb-8'>
+            <h2 className='text-sm font-black text-slate-900 uppercase tracking-[0.2em] whitespace-nowrap'>
+              Skills
+            </h2>
+            <div className='h-[1px] w-full bg-slate-100' />
+          </div>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8 px-2'>
             {techStacks.map((stack, idx) => (
-              <div key={idx} className='flex flex-col gap-1.5'>
-                <span className='text-xs font-bold text-slate-400 uppercase tracking-wider'>
+              <div key={idx} className='space-y-3'>
+                <h3 className='text-[11px] font-bold text-blue-600 uppercase tracking-widest'>
                   {stack.category}
-                </span>
-                <div className='flex flex-wrap gap-1.5'>
+                </h3>
+                <div className='flex flex-wrap gap-x-3 gap-y-2'>
                   {stack.items.map((item, i) => (
                     <span
                       key={i}
-                      className='px-2 py-0.5 bg-slate-50 text-slate-700 text-xs font-semibold rounded border border-slate-100'
+                      className='text-[13px] font-medium text-slate-700 relative'
                     >
                       {item}
+                      {i < stack.items.length - 1 && (
+                        <span className='ml-3 text-slate-200'>/</span>
+                      )}
                     </span>
                   ))}
                 </div>
@@ -100,37 +107,37 @@ export function TemplateB() {
         {/* Professional Experience */}
         {workExperiences.length > 0 && (
           <section>
-            <h2 className='text-lg font-bold text-slate-900 mb-5 flex items-center gap-2'>
-              <span className='w-1.5 h-6 bg-slate-900 rounded-full' />
-              Professional Experience
-            </h2>
-            <div className='space-y-8'>
+            <div className='flex items-baseline gap-4 mb-8'>
+              <h2 className='text-sm font-black text-slate-900 uppercase tracking-[0.2em] whitespace-nowrap'>
+                Work Experience
+              </h2>
+              <div className='h-[1px] w-full bg-slate-100' />
+            </div>
+            <div className='space-y-12'>
               {workExperiences.map((exp) => (
-                <div key={exp.id} className='relative'>
-                  <div className='flex justify-between items-baseline mb-2'>
-                    <div className='flex items-center gap-3'>
-                      <h3 className='text-base font-bold text-slate-900'>
+                <div key={exp.id} className='group'>
+                  <div className='flex flex-col md:flex-row md:items-baseline justify-between gap-2 mb-4'>
+                    <div className='flex items-baseline gap-3'>
+                      <h3 className='text-xl font-bold text-slate-900'>
                         {exp.company}
                       </h3>
-                      <span className='text-slate-300'>|</span>
-                      <span className='text-sm font-bold text-blue-600'>
+                      <span className='text-sm font-medium text-blue-600 italic'>
                         {exp.position}
                       </span>
                     </div>
-                    <span className='text-xs font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded'>
+                    <span className='text-[12px] font-bold text-slate-400 tabular-nums'>
                       {exp.period}
                     </span>
                   </div>
-                  <p className='text-sm text-slate-600 mb-3 leading-relaxed whitespace-pre-line'>
+
+                  <p className='text-[14px] text-slate-600 mb-6 leading-relaxed whitespace-pre-line border-l-2 border-slate-50 pl-4'>
                     {exp.subDescription}
                   </p>
 
                   {exp.achievements && (
-                    <div className='mt-3 bg-slate-50 p-3 rounded-lg border-l-2 border-blue-400'>
-                      <h4 className='text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-1'>
-                        Key Achievements
-                      </h4>
-                      <p className='text-xs text-slate-700 font-medium leading-relaxed whitespace-pre-line'>
+                    <div className='mt-4 pl-4'>
+                      <p className='text-[13px] text-slate-700 font-medium leading-relaxed whitespace-pre-line'>
+                        <span className='text-blue-600 mr-2'>•</span>
                         {exp.achievements}
                       </p>
                     </div>
@@ -141,161 +148,189 @@ export function TemplateB() {
           </section>
         )}
 
-        {/* Selected Projects */}
+        {/* Projects */}
         {projects.length > 0 && (
           <section>
-            <h2 className='text-lg font-bold text-slate-900 mb-5 flex items-center gap-2'>
-              <span className='w-1.5 h-6 bg-slate-900 rounded-full' />
-              Selected Projects
-            </h2>
-            <div className='space-y-10'>
+            <div className='flex items-baseline gap-4 mb-8'>
+              <h2 className='text-sm font-black text-slate-900 uppercase tracking-[0.2em] whitespace-nowrap'>
+                Projects
+              </h2>
+              <div className='h-[1px] w-full bg-slate-100' />
+            </div>
+            <div className='space-y-20'>
               {projects.map((project) => (
-                <div key={project.id} className='space-y-4'>
-                  <div className='flex justify-between items-baseline border-b border-slate-100 pb-2 mb-4'>
-                    <div className='flex items-center gap-3'>
-                      <h3 className='text-base font-extrabold text-slate-900'>
+                <div key={project.id} className='space-y-8'>
+                  <div className='flex flex-col md:flex-row md:items-baseline justify-between gap-2 border-b-2 border-slate-900 pb-3'>
+                    <div className='flex items-baseline gap-4'>
+                      <h3 className='text-2xl font-black text-slate-900 tracking-tight'>
                         {project.title}
                       </h3>
                       {project.type && (
-                        <span className='text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-bold'>
+                        <span className='text-[10px] font-black text-white bg-slate-900 px-2 py-0.5 rounded uppercase tracking-tighter'>
                           {project.type}
                         </span>
                       )}
                     </div>
-                    <span className='text-xs font-bold text-slate-400 italic'>
+                    <span className='text-[12px] font-black text-slate-400 tabular-nums uppercase'>
                       {project.period}
                     </span>
                   </div>
 
-                  {project.summary && (
-                    <p className='text-sm text-slate-700 mb-4 italic px-4 border-l-4 border-slate-100'>
-                      {project.summary}
-                    </p>
-                  )}
+                  <div className='grid grid-cols-1 md:grid-cols-4 gap-8'>
+                    <div className='md:col-span-1 space-y-4'>
+                      <div>
+                        <h4 className='text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2'>
+                          Tech Stack
+                        </h4>
+                        <div className='flex flex-wrap gap-1.5'>
+                          {project.techStack?.split(',').map((tech, i) => (
+                            <span
+                              key={i}
+                              className='text-[11px] font-bold text-slate-600 bg-slate-50 px-2 py-0.5 rounded border border-slate-100'
+                            >
+                              {tech.trim()}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
 
-                  {project.techStack && (
-                    <div className='flex flex-wrap gap-2 mb-4'>
-                      {project.techStack.split(',').map((tech, i) => (
-                        <span
-                          key={i}
-                          className='text-[10px] font-bold text-blue-500 bg-blue-50 px-2 py-0.5 rounded'
-                        >
-                          {tech.trim()}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className='grid grid-cols-1 gap-6 px-2'>
-                    {/* Roles */}
-                    <div className='space-y-3'>
-                      <h4 className='text-[11px] font-black text-slate-400 uppercase tracking-widest'>
-                        Key Roles & Contributions
-                      </h4>
-                      <ul className='space-y-2'>
-                        {project.roles?.map((role, i) => (
-                          <li
-                            key={i}
-                            className='text-sm text-slate-700 leading-relaxed'
-                          >
-                            <div className='flex gap-2'>
-                              <span className='mt-1.5 w-1 h-1 rounded-full bg-blue-500 shrink-0' />
-                              <div>
-                                <span className='font-bold text-slate-900 block'>
-                                  {role.title}
-                                </span>
-                                <span className='text-slate-600'>
-                                  {role.description}
-                                </span>
-                              </div>
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Troubleshooting - Narrative Style */}
-                    {project.troubleshooting &&
-                      project.troubleshooting.length > 0 && (
-                        <div className='space-y-4 pt-2'>
-                          <h4 className='text-[11px] font-black text-blue-400 uppercase tracking-widest'>
-                            Problem Solving & Troubleshooting
+                      {project.links && project.links.length > 0 && (
+                        <div className='pt-2'>
+                          <h4 className='text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2'>
+                            Links
                           </h4>
-                          <div className='space-y-6'>
-                            {project.troubleshooting.map((ts, i) => (
-                              <div
-                                key={i}
-                                className='space-y-3 px-4 py-3 bg-slate-50/50 rounded-xl border border-slate-100'
-                              >
-                                <h5 className='text-sm font-bold text-slate-900'>
-                                  {ts.title}
-                                </h5>
-                                <div className='space-y-3 pl-1'>
-                                  {(ts.situation || ts.task) && (
-                                    <div className='space-y-1'>
-                                      <span className='text-[9px] font-black text-slate-400 uppercase tracking-tighter'>
-                                        문제 및 배경
-                                      </span>
-                                      <p className='text-xs text-slate-600 leading-relaxed'>
-                                        {ts.situation} {ts.task}
-                                      </p>
-                                    </div>
-                                  )}
-                                  {ts.action && (
-                                    <div className='space-y-1'>
-                                      <span className='text-[9px] font-black text-blue-500 uppercase tracking-tighter'>
-                                        해결책
-                                      </span>
-                                      <p className='text-xs text-slate-700 leading-relaxed'>
-                                        {ts.action}
-                                      </p>
-                                    </div>
-                                  )}
-                                  {ts.result && (
-                                    <div className='space-y-1'>
-                                      <span className='text-[9px] font-black text-emerald-600 uppercase tracking-tighter'>
-                                        결과 및 성과
-                                      </span>
-                                      {ts.result
-                                        .split('\n')
-                                        .filter((line) => line.trim()).length >
-                                      1 ? (
-                                        <div className='space-y-1'>
+                          <div className='flex flex-wrap gap-x-4 gap-y-2'>
+                            {project.links.map((link, i) => {
+                              const label = link.label.toLowerCase();
+                              let Icon = LinkIcon;
+                              if (label.includes('github')) Icon = Github;
+                              if (
+                                label.includes('demo') ||
+                                label.includes('live')
+                              )
+                                Icon = Globe;
+
+                              return (
+                                <a
+                                  key={i}
+                                  href={
+                                    link.url.startsWith('http')
+                                      ? link.url
+                                      : `https://${link.url}`
+                                  }
+                                  target='_blank'
+                                  rel='noopener noreferrer'
+                                  className='flex items-center gap-1.5 text-[11px] font-bold text-blue-600 hover:underline'
+                                >
+                                  <Icon size={12} />
+                                  <span>{link.label}</span>
+                                </a>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className='md:col-span-3 space-y-8'>
+                      {project.summary && (
+                        <p className='text-[15px] font-medium text-slate-800 leading-relaxed italic'>
+                          "{project.summary}"
+                        </p>
+                      )}
+
+                      {/* Roles */}
+                      <div className='space-y-4'>
+                        <h4 className='text-[10px] font-black text-blue-600 uppercase tracking-widest flex items-center gap-2'>
+                          <span className='w-4 h-[1px] bg-blue-600' />
+                          Roles & Contributions
+                        </h4>
+                        <ul className='space-y-4'>
+                          {project.roles?.map((role, i) => (
+                            <li
+                              key={i}
+                              className='text-[14px] text-slate-700 leading-relaxed'
+                            >
+                              <span className='font-bold text-slate-900 block mb-1'>
+                                {role.title}
+                              </span>
+                              <span className='text-slate-600 leading-relaxed'>
+                                {role.description}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Troubleshooting */}
+                      {project.troubleshooting &&
+                        project.troubleshooting.length > 0 && (
+                          <div className='space-y-6 pt-4'>
+                            <h4 className='text-[10px] font-black text-slate-900 uppercase tracking-widest flex items-center gap-2'>
+                              <span className='w-4 h-[1px] bg-slate-900' />
+                              Problem Solving
+                            </h4>
+                            <div className='space-y-10'>
+                              {project.troubleshooting.map((ts, i) => (
+                                <div
+                                  key={i}
+                                  className='space-y-4 relative pl-6'
+                                >
+                                  <div className='absolute left-0 top-0 bottom-0 w-[1px] bg-slate-100' />
+                                  <h5 className='text-[15px] font-bold text-slate-900'>
+                                    {ts.title}
+                                  </h5>
+                                  <div className='grid grid-cols-1 gap-4'>
+                                    {(ts.situation || ts.task) && (
+                                      <div>
+                                        <span className='text-[10px] font-black text-slate-300 uppercase block mb-1 tracking-tighter'>
+                                          Challenge
+                                        </span>
+                                        <p className='text-[13px] text-slate-600 leading-relaxed'>
+                                          {ts.situation} {ts.task}
+                                        </p>
+                                      </div>
+                                    )}
+                                    {ts.action && (
+                                      <div>
+                                        <span className='text-[10px] font-black text-blue-400 uppercase block mb-1 tracking-tighter'>
+                                          Solution
+                                        </span>
+                                        <p className='text-[13px] text-slate-700 leading-relaxed font-medium'>
+                                          {ts.action}
+                                        </p>
+                                      </div>
+                                    )}
+                                    {ts.result && (
+                                      <div>
+                                        <span className='text-[10px] font-black text-emerald-500 uppercase block mb-1 tracking-tighter'>
+                                          Impact
+                                        </span>
+                                        <div className='space-y-1.5'>
                                           {ts.result
                                             .split('\n')
                                             .filter((line) => line.trim())
                                             .map((line, idx) => (
                                               <div
                                                 key={idx}
-                                                className='flex items-start gap-1.5'
+                                                className='flex items-start gap-2'
                                               >
-                                                <span className='text-emerald-500 shrink-0 mt-[2px] leading-none select-none'>
-                                                  •
-                                                </span>
-                                                <p className='text-xs text-slate-800 font-bold leading-relaxed'>
+                                                <span className='text-emerald-500 mt-1.5 w-1 h-1 rounded-full shrink-0' />
+                                                <p className='text-[13px] text-slate-900 font-bold leading-relaxed'>
                                                   {line.trim()}
                                                 </p>
                                               </div>
                                             ))}
                                         </div>
-                                      ) : (
-                                        <div className='flex items-start gap-1.5'>
-                                          <span className='text-emerald-500 shrink-0 mt-[2px] leading-none select-none'>
-                                            •
-                                          </span>
-                                          <p className='text-xs text-slate-800 font-bold leading-relaxed'>
-                                            {ts.result.trim()}
-                                          </p>
-                                        </div>
-                                      )}
-                                    </div>
-                                  )}
+                                      </div>
+                                    )}
+                                  </div>
                                 </div>
-                              </div>
-                            ))}
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -303,27 +338,31 @@ export function TemplateB() {
           </section>
         )}
 
-        {/* Education & Others */}
+        {/* Education */}
         {educations.length > 0 && (
           <section>
-            <h2 className='text-lg font-bold text-slate-900 mb-5 flex items-center gap-2'>
-              <span className='w-1.5 h-6 bg-slate-900 rounded-full' />
-              Education & Certifications
-            </h2>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+            <div className='flex items-baseline gap-4 mb-8'>
+              <h2 className='text-sm font-black text-slate-900 uppercase tracking-[0.2em] whitespace-nowrap'>
+                Education
+              </h2>
+              <div className='h-[1px] w-full bg-slate-100' />
+            </div>
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-12'>
               {educations.map((edu) => (
-                <div key={edu.id} className='space-y-1.5'>
+                <div key={edu.id} className='space-y-2'>
                   <div className='flex justify-between items-baseline'>
-                    <h3 className='text-sm font-bold text-slate-900'>
+                    <h3 className='text-lg font-bold text-slate-900'>
                       {edu.organization}
                     </h3>
-                    <span className='text-[10px] font-bold text-slate-400'>
+                    <span className='text-[11px] font-bold text-slate-400 tabular-nums'>
                       {edu.period}
                     </span>
                   </div>
-                  <p className='text-xs text-blue-600 font-bold'>{edu.major}</p>
+                  <p className='text-sm font-bold text-blue-600 italic'>
+                    {edu.major}
+                  </p>
                   {edu.description && (
-                    <p className='text-[11px] text-slate-500 leading-relaxed'>
+                    <p className='text-[13px] text-slate-500 leading-relaxed border-t border-slate-50 pt-2'>
                       {edu.description}
                     </p>
                   )}
@@ -333,6 +372,13 @@ export function TemplateB() {
           </section>
         )}
       </div>
+
+      {/* Subtle Footer Accent */}
+      <footer className='mt-24 pt-8 border-t border-slate-100 text-center'>
+        <p className='text-[10px] text-slate-300 font-bold uppercase tracking-[0.3em]'>
+          End of Document
+        </p>
+      </footer>
     </div>
   );
 }
