@@ -77,19 +77,24 @@ export default function PeriodInput({
   };
 
   return (
-    <div className='space-y-1'>
-      <label className='text-xs font-bold text-slate-500'>{label}</label>
+    <div className='space-y-1.5 w-full'>
+      <label className='block text-xs font-bold text-slate-500 uppercase tracking-wide'>
+        {label}
+      </label>
       <div className='flex items-center gap-2'>
         <input
           type='month'
-          className='w-1/2 p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white text-sm'
+          className='w-1/2 p-2.5 text-sm border border-slate-200 rounded-lg bg-white 
+          focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all'
           value={start}
           onChange={handleStartChange}
         />
         <span className='text-slate-400'>~</span>
         <input
           type='month'
-          className='w-1/2 p-2 border border-[var(--border-default)] rounded-md focus:border-[var(--border-focus)] focus:ring-1 focus:ring-[var(--border-focus)] outline-none transition-all bg-white text-sm disabled:bg-slate-50 disabled:text-slate-400'
+          className='w-1/2 p-2.5 text-sm border border-slate-200 rounded-lg bg-white 
+          focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all 
+          disabled:bg-slate-50 disabled:text-slate-400'
           value={isCurrent ? '' : end}
           onChange={handleEndChange}
           disabled={isCurrent}
@@ -97,14 +102,14 @@ export default function PeriodInput({
       </div>
       {onCurrentChange !== undefined && (
         <div className='flex justify-end mt-1'>
-          <label className='flex items-center gap-2 cursor-pointer'>
+          <label className='flex items-center gap-2 cursor-pointer group'>
             <input
               type='checkbox'
               className='w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500'
               checked={isCurrent}
               onChange={handleCurrentToggle}
             />
-            <span className='text-xs text-slate-600 font-medium'>
+            <span className='text-xs text-slate-600 font-medium group-hover:text-blue-600 transition-colors'>
               {checkboxLabel}
             </span>
           </label>

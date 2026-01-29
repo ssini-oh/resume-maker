@@ -1,6 +1,6 @@
 'use client';
 
-import { ResumeForm } from '@/components/ResumeForm';
+import ResumeForm from '@/components/ResumeForm';
 import { ResumePreview } from '@/components/ResumePreview';
 import { useResumeStore } from '@/store/useResumeStore';
 import {
@@ -32,9 +32,9 @@ export default function Home() {
   };
 
   return (
-    <main className='h-screen flex flex-col bg-slate-50 overflow-hidden'>
+    <main className='h-screen flex flex-col bg-white overflow-hidden'>
       {/* Header Bar */}
-      <header className='h-16 bg-white border-b border-slate-200 z-50 px-8 flex items-center justify-between no-print shadow-sm flex-shrink-0'>
+      <header className='h-16 bg-white border-b border-slate-100 z-50 px-8 flex items-center justify-between no-print flex-shrink-0'>
         <div className='flex items-center gap-6'>
           <div className='flex items-center gap-2 pr-6 border-r border-slate-100'>
             <LayoutPanelLeft className='text-blue-600' size={24} />
@@ -86,16 +86,13 @@ export default function Home() {
 
       {/* Main Layout */}
       <div className='flex-1 flex overflow-hidden'>
-        {/* Left: Input Form (70%) - Independent Scroll */}
-        <div className='w-[70%] h-full overflow-y-auto no-print p-10 custom-scrollbar'>
-          <div className='max-w-4xl mx-auto'>
-            <ResumeForm />
-          </div>
+        <div className='w-[60%] h-full overflow-y-auto no-print p-6 custom-scrollbar bg-white'>
+          <ResumeForm />
           <div className='h-20' />
         </div>
 
-        {/* Right: Live Preview (30%) - Independent Scroll */}
-        <div className='w-[30%] h-full overflow-y-auto no-print bg-slate-50 border-l border-slate-200 custom-scrollbar'>
+        {/* Right: Live Preview (40%) - Independent Scroll */}
+        <div className='w-[40%] h-full overflow-y-auto no-print bg-slate-50 border-l border-slate-200 custom-scrollbar'>
           <div className='p-8 flex flex-col items-center min-h-full'>
             <div className='w-full mb-6 flex items-center justify-between border-b border-slate-200 pb-2'>
               <div className='flex items-center gap-2'>
@@ -103,7 +100,7 @@ export default function Home() {
                   Live Preview
                 </span>
                 <span className='text-[10px] font-medium text-slate-300 px-1.5 py-0.5 bg-slate-100 rounded text-center'>
-                  0.5x
+                  0.65x
                 </span>
               </div>
               <button
@@ -119,8 +116,8 @@ export default function Home() {
               className='origin-top shadow-2xl bg-white transition-all duration-300 rounded-sm overflow-hidden'
               style={{
                 width: '800px',
-                transform: 'scale(0.5)',
-                marginBottom: '-100%',
+                transform: 'scale(0.65)',
+                marginBottom: '-40%',
               }}
             >
               <ResumePreview showBackground={false} />
