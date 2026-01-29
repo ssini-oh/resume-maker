@@ -289,10 +289,13 @@ export function TemplateA() {
                                   </div>
                                 )}
                                 {ts.result && (
-                                  <div className='bg-emerald-50/50 p-3 rounded-lg border border-emerald-100/50'>
-                                    <div className='space-y-1'>
-                                      <span className='text-[10px] font-bold text-emerald-600 uppercase tracking-tighter'>
-                                        결과 및 성과
+                                  <div className='space-y-1.5'>
+                                    <span className='text-[10px] font-bold text-emerald-600 uppercase tracking-tighter'>
+                                      결과 및 성과
+                                    </span>
+                                    <div className='flex items-start gap-2'>
+                                      <span className='text-emerald-500 mt-1'>
+                                        •
                                       </span>
                                       <p className='text-xs text-slate-800 font-bold leading-relaxed'>
                                         {ts.result}
