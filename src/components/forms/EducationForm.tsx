@@ -7,11 +7,13 @@ import EducationEntry from './entries/EducationEntry';
 interface EducationFormProps {
   isExpanded: boolean;
   onToggle: () => void;
+  dragHandle?: React.ReactNode;
 }
 
 export default function EducationForm({
   isExpanded,
   onToggle,
+  dragHandle,
 }: EducationFormProps) {
   const { data, updateEducations } = useResumeStore();
   const { educations } = data;
@@ -44,6 +46,7 @@ export default function EducationForm({
       icon={<GraduationCap className='w-5 h-5' />}
       isExpanded={isExpanded}
       onToggle={onToggle}
+      dragHandle={dragHandle}
     >
       <div className='space-y-6'>
         {educations.map((edu, idx) => (

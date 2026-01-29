@@ -64,6 +64,7 @@ export interface ResumeData {
   projects: Project[];
   workExperiences: Experience[];
   educations: Education[];
+  sectionOrder: string[];
 }
 
 interface ResumeStore {
@@ -74,6 +75,7 @@ interface ResumeStore {
   updateProjects: (projects: Project[]) => void;
   updateWorkExperiences: (experiences: Experience[]) => void;
   updateEducations: (educations: Education[]) => void;
+  updateSectionOrder: (order: string[]) => void;
   setTemplateType: (type: 'A' | 'B') => void;
 }
 
@@ -250,6 +252,7 @@ export const useResumeStore = create<ResumeStore>((set) => ({
           '자료구조, 운영체제, 네트워크 등 CS 전공 지식을 탄탄히 다졌습니다.\n알고리즘 소모임 회장으로 활동하며 교내 알고리즘 대회 대상을 수상했습니다.',
       },
     ],
+    sectionOrder: ['workExperiences', 'projects', 'educations'],
   },
   templateType: 'A',
   updatePersonalInfo: (info) =>
@@ -274,6 +277,10 @@ export const useResumeStore = create<ResumeStore>((set) => ({
   updateEducations: (educations) =>
     set((state) => ({
       data: { ...state.data, educations },
+    })),
+  updateSectionOrder: (sectionOrder) =>
+    set((state) => ({
+      data: { ...state.data, sectionOrder },
     })),
   setTemplateType: (templateType) => set({ templateType }),
 }));

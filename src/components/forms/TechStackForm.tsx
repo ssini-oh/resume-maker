@@ -7,11 +7,13 @@ import FormInput from '@/components/ui/FormInput';
 interface TechStackFormProps {
   isExpanded: boolean;
   onToggle: () => void;
+  dragHandle?: React.ReactNode;
 }
 
 export default function TechStackForm({
   isExpanded,
   onToggle,
+  dragHandle,
 }: TechStackFormProps) {
   const { data, updateTechStacks } = useResumeStore();
   const { techStacks } = data;
@@ -45,6 +47,7 @@ export default function TechStackForm({
       icon={<Code2 className='w-5 h-5' />}
       isExpanded={isExpanded}
       onToggle={onToggle}
+      dragHandle={dragHandle}
     >
       <div className='space-y-6'>
         {techStacks.map((stack, idx) => (
