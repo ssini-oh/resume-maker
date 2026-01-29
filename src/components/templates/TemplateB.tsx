@@ -122,8 +122,19 @@ export function TemplateB() {
                     </span>
                   </div>
                   <p className='text-sm text-slate-600 mb-3 leading-relaxed whitespace-pre-line'>
-                    {exp.description}
+                    {exp.subDescription}
                   </p>
+
+                  {exp.achievements && (
+                    <div className='mt-3 bg-slate-50 p-3 rounded-lg border-l-2 border-blue-400'>
+                      <h4 className='text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-1'>
+                        Key Achievements
+                      </h4>
+                      <p className='text-xs text-slate-700 font-medium leading-relaxed whitespace-pre-line'>
+                        {exp.achievements}
+                      </p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -141,17 +152,39 @@ export function TemplateB() {
               {projects.map((project) => (
                 <div key={project.id} className='space-y-4'>
                   <div className='flex justify-between items-baseline border-b border-slate-100 pb-2 mb-4'>
-                    <h3 className='text-base font-extrabold text-slate-900'>
-                      {project.title}
-                    </h3>
+                    <div className='flex items-center gap-3'>
+                      <h3 className='text-base font-extrabold text-slate-900'>
+                        {project.title}
+                      </h3>
+                      {project.type && (
+                        <span className='text-[10px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-bold'>
+                          {project.type}
+                        </span>
+                      )}
+                    </div>
                     <span className='text-xs font-bold text-slate-400 italic'>
                       {project.period}
                     </span>
                   </div>
 
-                  <p className='text-sm text-slate-700 mb-4 italic px-4 border-l-4 border-slate-100'>
-                    {project.description}
-                  </p>
+                  {project.summary && (
+                    <p className='text-sm text-slate-700 mb-4 italic px-4 border-l-4 border-slate-100'>
+                      {project.summary}
+                    </p>
+                  )}
+
+                  {project.techStack && (
+                    <div className='flex flex-wrap gap-2 mb-4'>
+                      {project.techStack.split(',').map((tech, i) => (
+                        <span
+                          key={i}
+                          className='text-[10px] font-bold text-blue-500 bg-blue-50 px-2 py-0.5 rounded'
+                        >
+                          {tech.trim()}
+                        </span>
+                      ))}
+                    </div>
+                  )}
 
                   <div className='grid grid-cols-1 gap-6 px-2'>
                     {/* Roles */}
