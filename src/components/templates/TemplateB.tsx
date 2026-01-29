@@ -372,13 +372,6 @@ export function TemplateB() {
           </section>
         )}
       </div>
-
-      {/* Subtle Footer Accent */}
-      <footer className='mt-24 pt-8 border-t border-slate-100 text-center'>
-        <p className='text-[10px] text-slate-300 font-bold uppercase tracking-[0.3em]'>
-          End of Document
-        </p>
-      </footer>
     </div>
   );
 }
