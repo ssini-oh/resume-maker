@@ -1,7 +1,15 @@
 'use client';
 
 import { useResumeStore } from '@/store/useResumeStore';
-import { Mail, Phone, Github, Contact, ExternalLink } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  Github,
+  Globe,
+  Linkedin,
+  Twitter,
+  Link as LinkIcon,
+} from 'lucide-react';
 
 export function TemplateA() {
   const { data } = useResumeStore();
@@ -48,40 +56,37 @@ export function TemplateA() {
                   <Phone className='w-4 h-4' />
                   {personalInfo.phone}
                 </li>
-                {personalInfo.github && (
-                  <li className='flex items-center gap-2'>
-                    <Github className='w-4 h-4' />
-                    <a
-                      href={
-                        personalInfo.github.startsWith('http')
-                          ? personalInfo.github
-                          : `https://${personalInfo.github}`
-                      }
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='hover:text-blue-400 transition-colors truncate'
-                    >
-                      {personalInfo.github.replace(/^https?:\/\//, '')}
-                    </a>
-                  </li>
-                )}
-                {personalInfo.portfolio && (
-                  <li className='flex items-center gap-2'>
-                    <Contact className='w-4 h-4' />
-                    <a
-                      href={
-                        personalInfo.portfolio.startsWith('http')
-                          ? personalInfo.portfolio
-                          : `https://${personalInfo.portfolio}`
-                      }
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className='hover:text-blue-400 transition-colors truncate'
-                    >
-                      Portfolio
-                    </a>
-                  </li>
-                )}
+                {personalInfo.links.map((link, idx) => {
+                  const label = link.label.toLowerCase();
+                  let Icon = LinkIcon;
+                  if (label.includes('github')) Icon = Github;
+                  if (label.includes('email') || label.includes('mail'))
+                    Icon = Mail;
+                  if (label.includes('linkedin')) Icon = Linkedin;
+                  if (label.includes('twitter')) Icon = Twitter;
+                  if (label.includes('portfolio') || label.includes('blog'))
+                    Icon = Globe;
+
+                  return (
+                    <li key={idx} className='flex items-center gap-2'>
+                      <Icon className='w-4 h-4' />
+                      <a
+                        href={
+                          link.url.startsWith('http')
+                            ? link.url
+                            : `https://${link.url}`
+                        }
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='hover:text-blue-400 transition-colors truncate max-w-[200px]'
+                      >
+                        {link.title ||
+                          link.url.replace(/^https?:\/\//, '') ||
+                          link.label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
 
@@ -262,23 +267,45 @@ export function TemplateA() {
                                 {ts.title}
                               </h5>
 
-                              <div className='space-y-3'>
-                                <div className='text-sm'>
-                                  <span className='inline-block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1'>
-                                    Analysis
-                                  </span>
-                                  <p className='text-slate-600 leading-relaxed bg-slate-50 p-2 rounded text-xs'>
-                                    {ts.process}
-                                  </p>
-                                </div>
-                                <div className='text-sm'>
-                                  <span className='inline-block text-[11px] font-bold text-emerald-600 uppercase tracking-wider mb-1'>
-                                    Solution & Impact
-                                  </span>
-                                  <p className='text-slate-800 leading-relaxed font-medium'>
-                                    {ts.result}
-                                  </p>
-                                </div>
+                              <div className='space-y-3 ml-1'>
+                                {ts.situation && (
+                                  <div className='flex gap-2 text-xs leading-relaxed'>
+                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-slate-100 text-slate-500 shrink-0'>
+                                      S
+                                    </span>
+                                    <p className='text-slate-600'>
+                                      {ts.situation}
+                                    </p>
+                                  </div>
+                                )}
+                                {ts.task && (
+                                  <div className='flex gap-2 text-xs leading-relaxed'>
+                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-blue-50 text-blue-500 shrink-0'>
+                                      T
+                                    </span>
+                                    <p className='text-slate-600'>{ts.task}</p>
+                                  </div>
+                                )}
+                                {ts.action && (
+                                  <div className='flex gap-2 text-xs leading-relaxed'>
+                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-orange-50 text-orange-500 shrink-0'>
+                                      A
+                                    </span>
+                                    <p className='text-slate-600'>
+                                      {ts.action}
+                                    </p>
+                                  </div>
+                                )}
+                                {ts.result && (
+                                  <div className='flex gap-2 text-xs leading-relaxed'>
+                                    <span className='font-black text-[9px] px-1 h-4 flex items-center rounded bg-green-50 text-green-500 shrink-0'>
+                                      R
+                                    </span>
+                                    <p className='text-slate-700 font-medium'>
+                                      {ts.result}
+                                    </p>
+                                  </div>
+                                )}
                               </div>
                             </div>
                           ))}
