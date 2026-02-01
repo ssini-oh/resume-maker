@@ -54,7 +54,7 @@ export default function Home() {
                 className='appearance-none bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 py-1.5 pl-3 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer transition-all'
               >
                 <option value='A'>Type A (Modern Blue)</option>
-                <option value='B'>Type B (Preparing...)</option>
+                <option value='B'>Type B (Professional Clean)</option>
               </select>
               <div className='absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none'>
                 <LayoutPanelLeft size={12} className='text-slate-400' />
