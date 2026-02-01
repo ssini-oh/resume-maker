@@ -21,7 +21,7 @@ export default function Home() {
 
   const handleDownload = async () => {
     const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
-    await exportElementToPdf('resume-content', fileName);
+    await exportElementToPdf('pdf-export-content', fileName);
   };
 
   const handleSave = () => {
@@ -126,8 +126,11 @@ export default function Home() {
         </div>
 
         {/* Hidden Preview for PDF Export (Uses original scale) */}
-        <div className='fixed left-[-9999px] top-0 print-container'>
-          <ResumePreview showBackground={true} />
+        <div
+          className='fixed left-[-9999px] top-0 print-container'
+          style={{ width: '800px' }}
+        >
+          <ResumePreview showBackground={true} contentId='pdf-export-content' />
         </div>
       </div>
 

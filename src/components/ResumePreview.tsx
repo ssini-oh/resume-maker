@@ -6,9 +6,13 @@ import { TemplateB } from './templates/TemplateB';
 
 interface ResumePreviewProps {
   showBackground?: boolean;
+  contentId?: string;
 }
 
-export function ResumePreview({ showBackground = true }: ResumePreviewProps) {
+export function ResumePreview({
+  showBackground = true,
+  contentId = 'resume-content',
+}: ResumePreviewProps) {
   const { templateType } = useResumeStore();
 
   return (
@@ -22,7 +26,11 @@ export function ResumePreview({ showBackground = true }: ResumePreviewProps) {
       <div
         className={`${showBackground ? 'max-w-[800px] my-4 scale-[0.85] lg:scale-100' : 'w-full'} mx-auto origin-top shadow-2xl print-content-wrapper`}
       >
-        {templateType === 'A' ? <TemplateA /> : <TemplateB />}
+        {templateType === 'A' ? (
+          <TemplateA id={contentId} />
+        ) : (
+          <TemplateB id={contentId} />
+        )}
       </div>
     </div>
   );

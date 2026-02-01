@@ -11,7 +11,11 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 
-export function TemplateA() {
+interface TemplateProps {
+  id?: string;
+}
+
+export function TemplateA({ id = 'resume-content' }: TemplateProps) {
   const { data } = useResumeStore();
   const {
     personalInfo,
@@ -391,7 +395,7 @@ export function TemplateA() {
 
   return (
     <div
-      id='resume-content'
+      id={id}
       className='max-w-5xl mx-auto bg-white shadow-xl resume-container'
     >
       <div className='flex flex-col md:flex-row min-h-[1100px]'>
