@@ -20,8 +20,9 @@ export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleDownload = async () => {
-    const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
-    await exportElementToPdf('resume-content', fileName);
+    // 폰트가 대기 상태인지 확인 후 인쇄
+    await document.fonts.ready;
+    window.print();
   };
 
   const handleSave = () => {
@@ -54,7 +55,7 @@ export default function Home() {
                 className='appearance-none bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 py-1.5 pl-3 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer transition-all'
               >
                 <option value='A'>Type A (Modern Blue)</option>
-                <option value='B'>Type B (Preparing...)</option>
+                <option value='B'>Type B (Professional Clean)</option>
               </select>
               <div className='absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none'>
                 <LayoutPanelLeft size={12} className='text-slate-400' />
@@ -126,8 +127,15 @@ export default function Home() {
         </div>
 
         {/* Hidden Preview for PDF Export (Uses original scale) */}
-        <div className='fixed left-[-9999px] top-0 print-container'>
-          <ResumePreview showBackground={true} />
+        <div
+          className='fixed left-[-9999px] top-0 print-container'
+          style={{ width: '800px' }}
+        >
+          <ResumePreview
+            showBackground={false}
+            contentId='pdf-export-content'
+            disableScale={true}
+          />
         </div>
       </div>
 

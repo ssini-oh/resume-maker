@@ -11,7 +11,11 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 
-export function TemplateA() {
+interface TemplateProps {
+  id?: string;
+}
+
+export function TemplateA({ id = 'resume-content' }: TemplateProps) {
   const { data } = useResumeStore();
   const {
     personalInfo,
@@ -36,7 +40,7 @@ export function TemplateA() {
             <div key={project.id}>
               <div className='flex flex-col items-start mb-1'>
                 <div className='flex justify-between items-start w-full'>
-                  <span className='text-[10px] px-1.5 py-0.5 rounded border mb-1 bg-blue-50 text-blue-600 border-blue-200'>
+                  <span className='inline-block text-[10px] px-2 py-0.5 rounded border mb-1 bg-blue-50 text-blue-600 border-blue-200 leading-none align-middle font-bold'>
                     {project.type === '팀'
                       ? `팀 프로젝트 (${project.teamSize}명)`
                       : '개인 프로젝트'}
@@ -391,7 +395,7 @@ export function TemplateA() {
 
   return (
     <div
-      id='resume-content'
+      id={id}
       className='max-w-5xl mx-auto bg-white shadow-xl resume-container'
     >
       <div className='flex flex-col md:flex-row min-h-[1100px]'>
