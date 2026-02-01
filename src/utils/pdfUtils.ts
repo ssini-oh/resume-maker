@@ -14,13 +14,25 @@ export const exportElementToPdf = async (
   if (!element) return;
 
   try {
-    // 1. html2canvas로 요소를 캔버스로 변환
-    // scale을 높여 고해상도 이미지를 얻음 (DPI 향상)
+    // 웹 폰트 로딩 완료 대기
+    await document.fonts.ready;
+
     const canvas = await html2canvas(element, {
-      scale: 2,
+      scale: 2, // 고해상도
       useCORS: true,
       logging: false,
       backgroundColor: '#ffffff',
+      allowTaint: true,
+      scrollX: 0,
+      scrollY: 0,
+      windowWidth: 800, // 고정된 너비로 캡처
+      onclone: (clonedDoc) => {
+        // 클론된 요소에서 렌더링에 방해되는 요소 보정 (필요시)
+        const badges = clonedDoc.querySelectorAll('.resume-container span');
+        badges.forEach((badge) => {
+          (badge as HTMLElement).style.display = 'inline-block';
+        });
+      },
     });
 
     const imgData = canvas.toDataURL('image/png');

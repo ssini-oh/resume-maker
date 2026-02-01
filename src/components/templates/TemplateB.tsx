@@ -131,7 +131,7 @@ export function TemplateB({ id = 'resume-content' }: TemplateProps) {
                     {project.title}
                   </h3>
                   {project.type && (
-                    <span className='text-[10px] font-black text-white bg-slate-900 px-2 py-0.5 rounded uppercase tracking-tighter'>
+                    <span className='inline-block text-[10px] font-black text-white bg-slate-900 px-2 py-1 rounded uppercase tracking-tighter leading-none align-middle'>
                       {project.type}
                     </span>
                   )}

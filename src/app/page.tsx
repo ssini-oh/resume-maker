@@ -130,7 +130,11 @@ export default function Home() {
           className='fixed left-[-9999px] top-0 print-container'
           style={{ width: '800px' }}
         >
-          <ResumePreview showBackground={true} contentId='pdf-export-content' />
+          <ResumePreview
+            showBackground={false}
+            contentId='pdf-export-content'
+            disableScale={true}
+          />
         </div>
       </div>
 
