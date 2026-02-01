@@ -100,6 +100,7 @@ interface ResumeStore {
   deleteResume: (id: string) => Promise<void>;
   updateResumeTitle: (id: string, title: string) => Promise<void>;
   setCurrentResumeId: (id: string) => void;
+  updateResumeData: (id: string, data: Partial<ResumeData>) => void;
 
   // Backward compatibility
   fetchResume: () => Promise<void>;
@@ -459,6 +460,12 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
     }
 
     await get().fetchAllResumes();
+  },
+
+  updateResumeData: (id: string, partialData: Partial<ResumeData>) => {
+    set((state) => ({
+      data: { ...state.data, ...partialData },
+    }));
   },
 }));
 

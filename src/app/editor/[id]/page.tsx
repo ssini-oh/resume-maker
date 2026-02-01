@@ -14,7 +14,9 @@ import {
   Loader2,
   Trash2,
   Pencil,
+  Sparkles,
 } from 'lucide-react';
+import { analyzeResumeWithAI } from './ai-actions';
 import { exportElementToPdf } from '@/utils/pdfUtils';
 import { signOut } from '../../login/actions';
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -37,12 +39,15 @@ export default function EditorPage() {
     resumes,
     fetchAllResumes,
     updateResumeTitle,
+    updateResumeData,
   } = useResumeStore();
   const [isSaved, setIsSaved] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAutoSaving, setIsAutoSaving] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [tempTitle, setTempTitle] = useState('');
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch metadata and specific resume on mount/id change
   useEffect(() => {
@@ -92,6 +97,28 @@ export default function EditorPage() {
     };
   }, [data, debouncedSave]);
 
+  const handleAIImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !id) return;
+
+    setIsAnalyzing(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      const result = await analyzeResumeWithAI(formData);
+      if (result) {
+        updateResumeData(id, result);
+        alert('AI 분석이 완료되었습니다. 내용을 확인하고 수정해 주세요!');
+      }
+    } catch (error) {
+      console.error(error);
+      alert('AI 분석 중 오류가 발생했습니다.');
+    } finally {
+      setIsAnalyzing(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
   const handleDownload = async () => {
     const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
     await exportElementToPdf('resume-content', fileName);
@@ -110,7 +137,6 @@ export default function EditorPage() {
             목록
           </Link>
           <div className='h-6 w-px bg-slate-100 mr-2' />
-
           {/* Inline Title Editor */}
           <div className='flex items-center gap-2 group min-w-0'>
             {isEditingTitle ? (
@@ -155,6 +181,32 @@ export default function EditorPage() {
                 />
               </div>
             )}
+          </div>
+
+          <div className='h-6 w-px bg-slate-100 mr-2' />
+
+          {/* AI Import Button */}
+          <div className='flex items-center'>
+            <input
+              type='file'
+              ref={fileInputRef}
+              onChange={handleAIImport}
+              className='hidden'
+              accept='.pdf,.jpg,.jpeg,.png'
+            />
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isAnalyzing}
+              className='flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-lg shadow-purple-500/20 active:scale-95 disabled:opacity-50'
+              title='기존 이력서 파일로 자동 채우기'
+            >
+              {isAnalyzing ? (
+                <Loader2 size={14} className='animate-spin' />
+              ) : (
+                <Sparkles size={14} />
+              )}
+              {isAnalyzing ? 'AI 분석 중...' : '기존 이력서로 자동 완성'}
+            </button>
           </div>
         </div>
 

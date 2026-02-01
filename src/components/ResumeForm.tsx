@@ -149,6 +149,7 @@ export default function ResumeForm() {
           />
 
           <DndContext
+            id='resume-dnd-context'
             sensors={sensors}
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
