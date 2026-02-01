@@ -14,7 +14,12 @@ import {
   Loader2,
   Trash2,
   Pencil,
+  Sparkles,
+  Wand2,
+  TrendingUp, // For Enhancement
 } from 'lucide-react';
+import { analyzeResumeWithAI, enhanceResumeWithAI } from './ai-actions';
+import EnhancementModal from '@/components/modals/EnhancementModal';
 import { exportElementToPdf } from '@/utils/pdfUtils';
 import { signOut } from '../../login/actions';
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -37,12 +42,19 @@ export default function EditorPage() {
     resumes,
     fetchAllResumes,
     updateResumeTitle,
+    updateResumeData,
+    fillWithDummyData,
   } = useResumeStore();
   const [isSaved, setIsSaved] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAutoSaving, setIsAutoSaving] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [tempTitle, setTempTitle] = useState('');
+
+  // Enhancement States
+  const [isEnhancing, setIsEnhancing] = useState(false);
+  const [enhancementModalOpen, setEnhancementModalOpen] = useState(false);
+  const [enhancedData, setEnhancedData] = useState<any>(null); // Using any temporarily for ResumeData compatibility
 
   // Fetch metadata and specific resume on mount/id change
   useEffect(() => {
@@ -97,8 +109,63 @@ export default function EditorPage() {
     await exportElementToPdf('resume-content', fileName);
   };
 
+  const handleEnhanceResume = async () => {
+    if (!id || !data) return;
+
+    // Minimum content check
+    const hasContent =
+      data.personalInfo.summary ||
+      data.workExperiences.length > 0 ||
+      data.projects.length > 0;
+    if (!hasContent) {
+      alert('분석할 내용이 부족합니다. 기본 정보를 먼저 입력해주세요.');
+      return;
+    }
+
+    if (
+      !confirm(
+        '이력서를 2026년 채용 트렌드에 맞춰 분석하고 고도화하시겠습니까?\n(약 10-20초 소요됩니다)',
+      )
+    ) {
+      return;
+    }
+
+    setIsEnhancing(true);
+    try {
+      const result = await enhanceResumeWithAI(data);
+      if (result) {
+        setEnhancedData(result);
+        setEnhancementModalOpen(true);
+      }
+    } catch (error) {
+      console.error(error);
+      alert('이력서 고도화 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.');
+    } finally {
+      setIsEnhancing(false);
+    }
+  };
+
+  const applyEnhancement = async (newData: any) => {
+    if (!id) return;
+    updateResumeData(id, newData);
+    await saveResume(); // Save immediately
+    setEnhancementModalOpen(false);
+    setEnhancedData(null);
+    alert('이력서가 성공적으로 고도화되었습니다!');
+  };
+
   return (
     <main className='h-screen flex flex-col bg-white overflow-hidden'>
+      {/* Enhancement Modal */}
+      {enhancedData && (
+        <EnhancementModal
+          isOpen={enhancementModalOpen}
+          onClose={() => setEnhancementModalOpen(false)}
+          onApply={applyEnhancement}
+          originalData={data}
+          enhancedData={enhancedData}
+        />
+      )}
       {/* Header Bar */}
       <header className='h-16 bg-white border-b border-slate-100 z-50 px-8 flex items-center justify-between no-print flex-shrink-0'>
         <div className='flex items-center gap-4'>
@@ -110,7 +177,6 @@ export default function EditorPage() {
             목록
           </Link>
           <div className='h-6 w-px bg-slate-100 mr-2' />
-
           {/* Inline Title Editor */}
           <div className='flex items-center gap-2 group min-w-0'>
             {isEditingTitle ? (
@@ -156,9 +222,43 @@ export default function EditorPage() {
               </div>
             )}
           </div>
+
+          {/* Fill Dummy Data Button (Only if data is mostly empty) */}
+          <button
+            onClick={() => {
+              if (
+                confirm(
+                  '현재 작성 중인 내용이 모두 사라지고 예시 데이터로 대체됩니다. 진행하시겠습니까?',
+                )
+              ) {
+                fillWithDummyData();
+              }
+            }}
+            className='flex items-center gap-2 text-slate-400 hover:text-slate-600 px-3 py-2 rounded-lg text-xs font-bold transition-all hover:bg-slate-50 mr-2 ml-4'
+            title='예시 데이터로 채우기'
+          >
+            <Wand2 size={14} />
+            예시 데이터 채우기
+          </button>
+
+          {/* Enhancement Button */}
+          <button
+            onClick={handleEnhanceResume}
+            disabled={isEnhancing}
+            className='flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50 ml-2'
+          >
+            {isEnhancing ? (
+              <Loader2 size={14} className='animate-spin' />
+            ) : (
+              <TrendingUp size={14} />
+            )}
+            {isEnhancing ? '분석 중...' : '이력서 고도화'}
+          </button>
         </div>
 
         <div className='flex items-center gap-4'>
+          <div className='h-6 w-px bg-slate-100 mr-2' />
+
           <div className='flex items-center gap-3 mr-2 pr-4 border-r border-slate-100'>
             <span className='text-xs font-bold text-slate-400 uppercase tracking-tight'>
               템플릿
