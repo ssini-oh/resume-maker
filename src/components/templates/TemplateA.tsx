@@ -387,10 +387,42 @@ export function TemplateA({ id = 'resume-content' }: TemplateProps) {
     );
   };
 
+  const renderTechStacks = () => {
+    if (techStacks.length === 0) return null;
+    return (
+      <section key='techStacks' className='mb-10'>
+        <div className='mb-6'>
+          <h2 className='text-xl font-bold text-slate-800 mb-1'>Tech Stack</h2>
+          <div className='w-8 h-1 bg-blue-600 rounded-full'></div>
+        </div>
+        <div className='space-y-4'>
+          {techStacks.map((stack, idx) => (
+            <div key={idx}>
+              <h3 className='text-sm font-semibold text-blue-600 mb-2'>
+                {stack.category}
+              </h3>
+              <div className='flex flex-wrap gap-2'>
+                {stack.items.map((item, i) => (
+                  <span
+                    key={i}
+                    className='px-2 py-1 bg-slate-50 text-slate-700 text-xs rounded border border-slate-200 lowercase font-medium'
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  };
+
   const sectionMap: Record<string, () => React.ReactNode> = {
     workExperiences: renderWorkExperiences,
     projects: renderProjects,
     educations: renderEducations,
+    techStacks: renderTechStacks,
   };
 
   return (
@@ -467,30 +499,7 @@ export function TemplateA({ id = 'resume-content' }: TemplateProps) {
               </ul>
             </section>
 
-            <section>
-              <h2 className='text-xs uppercase tracking-widest text-slate-400 font-bold mb-3 border-b border-slate-700 pb-1'>
-                Tech Stack
-              </h2>
-              <div className='space-y-4'>
-                {techStacks.map((stack, idx) => (
-                  <div key={idx}>
-                    <h3 className='text-sm font-semibold text-blue-400 mb-2'>
-                      {stack.category}
-                    </h3>
-                    <div className='flex flex-wrap gap-2'>
-                      {stack.items.map((item, i) => (
-                        <span
-                          key={i}
-                          className='px-2 py-1 bg-slate-800 text-xs rounded border border-slate-700 lowercase'
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+            {/* Tech Stack was here, now moved to main content via sectionOrder */}
           </div>
         </aside>
 

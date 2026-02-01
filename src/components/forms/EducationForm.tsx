@@ -8,12 +8,14 @@ interface EducationFormProps {
   isExpanded: boolean;
   onToggle: () => void;
   dragHandle?: React.ReactNode;
+  onRemove?: () => void;
 }
 
 export default function EducationForm({
   isExpanded,
   onToggle,
   dragHandle,
+  onRemove,
 }: EducationFormProps) {
   const { data, updateEducations } = useResumeStore();
   const { educations } = data;
@@ -47,6 +49,7 @@ export default function EducationForm({
       isExpanded={isExpanded}
       onToggle={onToggle}
       dragHandle={dragHandle}
+      onRemove={onRemove}
     >
       <div className='space-y-6'>
         {educations.map((edu, idx) => (

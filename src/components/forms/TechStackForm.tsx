@@ -8,12 +8,14 @@ interface TechStackFormProps {
   isExpanded: boolean;
   onToggle: () => void;
   dragHandle?: React.ReactNode;
+  onRemove?: () => void;
 }
 
 export default function TechStackForm({
   isExpanded,
   onToggle,
   dragHandle,
+  onRemove,
 }: TechStackFormProps) {
   const { data, updateTechStacks } = useResumeStore();
   const { techStacks } = data;
@@ -48,6 +50,7 @@ export default function TechStackForm({
       isExpanded={isExpanded}
       onToggle={onToggle}
       dragHandle={dragHandle}
+      onRemove={onRemove}
     >
       <div className='space-y-6'>
         {techStacks.map((stack, idx) => (
