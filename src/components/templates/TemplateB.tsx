@@ -11,11 +11,7 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 
-interface TemplateProps {
-  id?: string;
-}
-
-export function TemplateB({ id = 'resume-content' }: TemplateProps) {
+export function TemplateB() {
   const { data } = useResumeStore();
   const {
     personalInfo,
@@ -131,7 +127,7 @@ export function TemplateB({ id = 'resume-content' }: TemplateProps) {
                     {project.title}
                   </h3>
                   {project.type && (
-                    <span className='inline-block text-[10px] font-black text-white bg-slate-900 px-2 py-1 rounded uppercase tracking-tighter leading-none align-middle'>
+                    <span className='text-[10px] font-black text-white bg-slate-900 px-2 py-0.5 rounded uppercase tracking-tighter'>
                       {project.type}
                     </span>
                   )}
@@ -365,7 +361,7 @@ export function TemplateB({ id = 'resume-content' }: TemplateProps) {
 
   return (
     <div
-      id={id}
+      id='resume-content'
       className='max-w-5xl mx-auto bg-white shadow-xl resume-container p-16 min-h-[1100px] text-[#334155]'
     >
       {/* Premium Header */}
