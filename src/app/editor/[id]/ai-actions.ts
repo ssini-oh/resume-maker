@@ -1,8 +1,11 @@
 'use server';
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { ResumeData } from '@/store/useResumeStore';
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GENAI_API_KEY || '');
+
+// ... existing analyzeResumeWithAI function ...
 
 export async function analyzeResumeWithAI(formData: FormData) {
   try {
@@ -119,5 +122,52 @@ export async function analyzeResumeWithAI(formData: FormData) {
   } catch (error: any) {
     console.error('AI 분석 상세 오류:', error);
     throw new Error(`이력서 분석 실패: ${error.message}`);
+  }
+}
+
+export async function enhanceResumeWithAI(currentData: ResumeData) {
+  try {
+    const model = genAI.getGenerativeModel({
+      model: 'gemini-flash-latest',
+      generationConfig: {
+        responseMimeType: 'application/json',
+      },
+    });
+
+    const prompt = `
+      당신은 2026년 IT 채용 트렌드를 선도하는 최고의 테크 리크루터이자 커리어 코치입니다.
+      제공된 이력서 데이터를 바탕으로, 서류 합격률을 획기적으로 높일 수 있도록 내용을 "고도화(Enhance)"해 주세요.
+
+      **2026 채용 트렌드 핵심 전략:**
+      1.  **Numeric Results (수치 기반 성과)**: 모호한 표현을 피하고, 구체적인 수치(%, 원, 배수, 시간 단축 등)를 포함하여 성과를 명시해 주세요. 만약 구체적 수치가 없다면, 가장 그럴듯한 맥락을 추론하여 작성하되 사용자가 수정할 수 있음을 염두에 두세요.
+      2.  **STAR Method**: 트러블슈팅 및 주요 경험 서술 시 Situation-Task-Action-Result 구조를 명확히 하여 문제 해결 능력을 돋보이게 하세요.
+      3.  **ATS Optimization**: ${currentData.personalInfo.role || '개발자'} 직무에 맞는 최신 기술 키워드와 액션 동사를 문맥에 자연스럽게 배치하세요.
+      4.  **Conciseness & Professional Tone**: 문체는 간결하고 힘 있는 "개조식(~함, ~음, ~달성)"으로 통일하세요. "열심히 했습니다"와 같은 수동적인 표현은 "주도적으로 수행하여 ~성과를 달성함"과 같이 능동적으로 바꾸세요.
+
+      **입력 데이터:**
+      ${JSON.stringify(currentData, null, 2)}
+
+      **출력 요구사항:**
+      - 입력된 데이터 구조(JSON)를 그대로 유지하세요.
+      - 내용은 한국어로 작성하세요.
+      - 모든 ID 값은 변경하지 마세요.
+      - \`personalInfo.summary\`: 3~4줄의 강력한 Elevator Pitch로 재작성하세요.
+      - \`workExperiences\` 및 \`projects\`의 설명과 성과를 위 전략에 맞춰 대폭 업그레이드하세요.
+    `;
+
+    const result = await model.generateContent(prompt);
+    const responseText = result.response.text();
+    const cleanedText = responseText.replace(/```json|```/g, '').trim();
+
+    try {
+      const enhancedData: ResumeData = JSON.parse(cleanedText);
+      return enhancedData;
+    } catch (parseError) {
+      console.error('[AI Enhance] JSON Parse Error:', parseError);
+      throw new Error('AI 응답을 JSON으로 변환하는데 실패했습니다.');
+    }
+  } catch (error: any) {
+    console.error('이력서 고도화 실패:', error);
+    throw new Error(`이력서 고도화 중 오류 발생: ${error.message}`);
   }
 }
