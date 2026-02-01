@@ -20,8 +20,9 @@ export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleDownload = async () => {
-    const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
-    await exportElementToPdf('pdf-export-content', fileName);
+    // 폰트가 대기 상태인지 확인 후 인쇄
+    await document.fonts.ready;
+    window.print();
   };
 
   const handleSave = () => {
