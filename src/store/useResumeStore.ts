@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { createClient } from '@/utils/supabase/client';
 
 export interface Project {
   id: string;
@@ -67,9 +68,21 @@ export interface ResumeData {
   sectionOrder: string[];
 }
 
+interface ResumeMetadata {
+  id: string;
+  title: string;
+  is_default: boolean;
+  updated_at: string;
+}
+
 interface ResumeStore {
   data: ResumeData;
   templateType: 'A' | 'B';
+  resumes: ResumeMetadata[];
+  currentResumeId: string | null;
+  isLoading: boolean;
+
+  // Actions
   updatePersonalInfo: (info: Partial<ResumeData['personalInfo']>) => void;
   updateTechStacks: (stacks: TechStack[]) => void;
   updateProjects: (projects: Project[]) => void;
@@ -77,9 +90,22 @@ interface ResumeStore {
   updateEducations: (educations: Education[]) => void;
   updateSectionOrder: (order: string[]) => void;
   setTemplateType: (type: 'A' | 'B') => void;
+  setData: (data: ResumeData) => void;
+
+  // Supabase Actions
+  fetchAllResumes: () => Promise<void>;
+  fetchResumeById: (id: string) => Promise<void>;
+  saveResume: () => Promise<void>;
+  createResume: (title?: string) => Promise<string | undefined>;
+  deleteResume: (id: string) => Promise<void>;
+  updateResumeTitle: (id: string, title: string) => Promise<void>;
+  setCurrentResumeId: (id: string) => void;
+
+  // Backward compatibility
+  fetchResume: () => Promise<void>;
 }
 
-export const useResumeStore = create<ResumeStore>((set) => ({
+export const useResumeStore = create<ResumeStore>((set, get) => ({
   data: {
     personalInfo: {
       name: '김겨울',
@@ -255,34 +281,185 @@ export const useResumeStore = create<ResumeStore>((set) => ({
     sectionOrder: ['workExperiences', 'projects', 'educations'],
   },
   templateType: 'A',
-  updatePersonalInfo: (info) =>
-    set((state) => ({
+  updatePersonalInfo: (info: Partial<ResumeData['personalInfo']>) =>
+    set((state: ResumeStore) => ({
       data: {
         ...state.data,
         personalInfo: { ...state.data.personalInfo, ...info },
       },
     })),
-  updateTechStacks: (techStacks) =>
-    set((state) => ({
+  updateTechStacks: (techStacks: TechStack[]) =>
+    set((state: ResumeStore) => ({
       data: { ...state.data, techStacks },
     })),
-  updateProjects: (projects) =>
-    set((state) => ({
+  updateProjects: (projects: Project[]) =>
+    set((state: ResumeStore) => ({
       data: { ...state.data, projects },
     })),
-  updateWorkExperiences: (workExperiences) =>
-    set((state) => ({
+  updateWorkExperiences: (workExperiences: Experience[]) =>
+    set((state: ResumeStore) => ({
       data: { ...state.data, workExperiences },
     })),
-  updateEducations: (educations) =>
-    set((state) => ({
+  updateEducations: (educations: Education[]) =>
+    set((state: ResumeStore) => ({
       data: { ...state.data, educations },
     })),
-  updateSectionOrder: (sectionOrder) =>
-    set((state) => ({
+  updateSectionOrder: (sectionOrder: string[]) =>
+    set((state: ResumeStore) => ({
       data: { ...state.data, sectionOrder },
     })),
-  setTemplateType: (templateType) => set({ templateType }),
+  setTemplateType: (templateType: 'A' | 'B') => set({ templateType }),
+
+  isLoading: false,
+  resumes: [],
+  currentResumeId: null,
+
+  setData: (data: ResumeData) => set({ data }),
+
+  setCurrentResumeId: (id: string) => set({ currentResumeId: id }),
+
+  fetchAllResumes: async () => {
+    const supabase = createClient();
+    set({ isLoading: true });
+    try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data, error } = await supabase
+        .from('resumes')
+        .select('id, title, is_default, updated_at')
+        .eq('user_id', user.id)
+        .order('updated_at', { ascending: false });
+
+      if (error) throw error;
+      set({ resumes: data || [] });
+
+      // If no currentResumeId, set to default or first one
+      if (data && data.length > 0 && !get().currentResumeId) {
+        const defaultResume = data.find((r) => r.is_default) || data[0];
+        set({ currentResumeId: defaultResume.id });
+      }
+    } catch (error) {
+      console.error('Error fetching all resumes:', error);
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  fetchResumeById: async (id: string) => {
+    const supabase = createClient();
+    set({ isLoading: true });
+    try {
+      const { data: resume, error } = await supabase
+        .from('resumes')
+        .select('content')
+        .eq('id', id)
+        .single();
+
+      if (error) throw error;
+      if (resume?.content) {
+        set({ data: resume.content, currentResumeId: id });
+      }
+    } catch (error) {
+      console.error('Error fetching resume by id:', error);
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  // Backward compatibility
+  fetchResume: async () => {
+    await get().fetchAllResumes();
+    const currentId = get().currentResumeId;
+    if (currentId) {
+      await get().fetchResumeById(currentId);
+    }
+  },
+
+  saveResume: async () => {
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    const { currentResumeId, data: currentData } = get();
+
+    if (!user || !currentResumeId) return;
+
+    const { error } = await supabase
+      .from('resumes')
+      .update({
+        content: currentData,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', currentResumeId);
+
+    if (error) {
+      console.error('Error saving resume:', error);
+      throw error;
+    }
+  },
+
+  createResume: async (title = '새 이력서'): Promise<string | undefined> => {
+    const supabase = createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return;
+
+    const initialData = get().data; // Use current data as template or default
+
+    const { data, error } = await supabase
+      .from('resumes')
+      .insert({
+        user_id: user.id,
+        title,
+        content: initialData,
+        is_default: false,
+      })
+      .select('id')
+      .single();
+
+    if (error) {
+      console.error('Error creating resume:', error);
+      return;
+    }
+
+    await get().fetchAllResumes();
+    return data.id;
+  },
+
+  deleteResume: async (id: string) => {
+    const supabase = createClient();
+    const { error } = await supabase.from('resumes').delete().eq('id', id);
+
+    if (error) {
+      console.error('Error deleting resume:', error);
+      return;
+    }
+
+    const state = get();
+    if (state.currentResumeId === id) {
+      set({ currentResumeId: null });
+    }
+    await state.fetchAllResumes();
+  },
+
+  updateResumeTitle: async (id: string, title: string) => {
+    const supabase = createClient();
+    const { error } = await supabase
+      .from('resumes')
+      .update({ title })
+      .eq('id', id);
+
+    if (error) {
+      console.error('Error updating resume title:', error);
+      return;
+    }
+
+    await get().fetchAllResumes();
+  },
 }));
 
 export const calculateCompletion = (data: ResumeData): number => {

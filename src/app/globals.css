@@ -63,46 +63,8 @@ body {
 }
 
 @media print {
-  /* 인쇄 시 불필요한 요소 숨김 */
   .no-print {
     display: none !important;
-  }
-
-  /* 인쇄 컨테이너를 화면 전체로 확장 */
-  .print-container {
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    visibility: visible !important;
-    display: block !important;
-    z-index: 9999 !important;
-  }
-
-  /* 배경색과 이미지가 인쇄되도록 설정 */
-  body {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    background-color: white !important;
-  }
-
-  /* A4 용지 규격 설정 */
-  @page {
-    size: A4;
-    margin: 0;
-  }
-
-  /* 이력서 컨테이너 그림자 제거 및 여백 조정 */
-  .resume-container,
-  .print-content-wrapper {
-    box-shadow: none !important;
-    margin: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-height: 297mm !important; /* A4 높이 */
-    transform: none !important; /* 스케일링 강제 제거 */
   }
 }
 
