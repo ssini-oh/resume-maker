@@ -15,6 +15,7 @@ import {
   Trash2,
   Pencil,
   Sparkles,
+  Wand2, // Add Wand icon for magic fill
 } from 'lucide-react';
 import { analyzeResumeWithAI } from './ai-actions';
 import { exportElementToPdf } from '@/utils/pdfUtils';
@@ -40,14 +41,13 @@ export default function EditorPage() {
     fetchAllResumes,
     updateResumeTitle,
     updateResumeData,
+    fillWithDummyData,
   } = useResumeStore();
   const [isSaved, setIsSaved] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isAutoSaving, setIsAutoSaving] = useState(false);
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [tempTitle, setTempTitle] = useState('');
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch metadata and specific resume on mount/id change
   useEffect(() => {
@@ -96,28 +96,6 @@ export default function EditorPage() {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
   }, [data, debouncedSave]);
-
-  const handleAIImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !id) return;
-
-    setIsAnalyzing(true);
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      const result = await analyzeResumeWithAI(formData);
-      if (result) {
-        updateResumeData(id, result);
-        alert('AI 분석이 완료되었습니다. 내용을 확인하고 수정해 주세요!');
-      }
-    } catch (error) {
-      console.error(error);
-      alert('AI 분석 중 오류가 발생했습니다.');
-    } finally {
-      setIsAnalyzing(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-    }
-  };
 
   const handleDownload = async () => {
     const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
@@ -183,34 +161,28 @@ export default function EditorPage() {
             )}
           </div>
 
-          <div className='h-6 w-px bg-slate-100 mr-2' />
-
-          {/* AI Import Button */}
-          <div className='flex items-center'>
-            <input
-              type='file'
-              ref={fileInputRef}
-              onChange={handleAIImport}
-              className='hidden'
-              accept='.pdf,.jpg,.jpeg,.png'
-            />
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isAnalyzing}
-              className='flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-lg shadow-purple-500/20 active:scale-95 disabled:opacity-50'
-              title='기존 이력서 파일로 자동 채우기'
-            >
-              {isAnalyzing ? (
-                <Loader2 size={14} className='animate-spin' />
-              ) : (
-                <Sparkles size={14} />
-              )}
-              {isAnalyzing ? 'AI 분석 중...' : '기존 이력서로 자동 완성'}
-            </button>
-          </div>
+          {/* Fill Dummy Data Button (Only if data is mostly empty) */}
+          <button
+            onClick={() => {
+              if (
+                confirm(
+                  '현재 작성 중인 내용이 모두 사라지고 예시 데이터로 대체됩니다. 진행하시겠습니까?',
+                )
+              ) {
+                fillWithDummyData();
+              }
+            }}
+            className='flex items-center gap-2 text-slate-400 hover:text-slate-600 px-3 py-2 rounded-lg text-xs font-bold transition-all hover:bg-slate-50 mr-2 ml-4'
+            title='예시 데이터로 채우기'
+          >
+            <Wand2 size={14} />
+            예시 데이터 채우기
+          </button>
         </div>
 
         <div className='flex items-center gap-4'>
+          <div className='h-6 w-px bg-slate-100 mr-2' />
+
           <div className='flex items-center gap-3 mr-2 pr-4 border-r border-slate-100'>
             <span className='text-xs font-bold text-slate-400 uppercase tracking-tight'>
               템플릿

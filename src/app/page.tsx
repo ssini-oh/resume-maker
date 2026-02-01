@@ -10,15 +10,26 @@ import {
   LayoutGrid,
   Loader2,
   Trash2,
+  Sparkles,
 } from 'lucide-react';
 import Link from 'next/link';
 import { signOut } from './login/actions';
 import { useRouter } from 'next/navigation';
+import AIImportModal from '@/components/modals/AIImportModal'; // Import Modal
 
 export default function Dashboard() {
-  const { resumes, fetchAllResumes, createResume, deleteResume, isLoading } =
-    useResumeStore();
+  const {
+    resumes,
+    fetchAllResumes,
+    createResume,
+    deleteResume,
+    updateResumeData,
+    setCurrentResumeId,
+    saveResume,
+    isLoading,
+  } = useResumeStore();
   const [isCreating, setIsCreating] = useState(false);
+  const [isAIModalOpen, setIsAIModalOpen] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -34,6 +45,40 @@ export default function Dashboard() {
       }
     } finally {
       setIsCreating(false);
+    }
+  };
+
+  const handleAIUpload = async (file: File) => {
+    try {
+      // 1. Analyze Resume
+      const formData = new FormData();
+      formData.append('file', file);
+
+      // Import dynamically to avoid server-side issues
+      const { analyzeResumeWithAI } =
+        await import('@/app/editor/[id]/ai-actions');
+      const analyzedData = await analyzeResumeWithAI(formData);
+
+      // 2. Create New Resume
+      const title = `AI 자동 생성 이력서 (${new Date().toLocaleDateString()})`;
+      const newId = await createResume(title);
+
+      if (newId && analyzedData) {
+        // 3. Update Store & Save to Supabase IMMEDIATELY
+        setCurrentResumeId(newId); // Set Current ID
+        updateResumeData(newId, analyzedData); // Update Local State
+        await saveResume(); // Sync Local State to Supabase
+
+        // 4. Redirect
+        router.push(`/editor/${newId}`);
+      }
+    } catch (error) {
+      console.error('AI Import Error:', error);
+      alert(
+        error instanceof Error
+          ? error.message
+          : '이력서 생성 중 오류가 발생했습니다.',
+      );
     }
   };
 
@@ -74,18 +119,27 @@ export default function Dashboard() {
                 관리하고 있는 이력서 {resumes.length}개를 확인해보세요.
               </p>
             </div>
-            <button
-              onClick={handleCreateResume}
-              disabled={isCreating}
-              className='flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-bold transition-all shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50'
-            >
-              {isCreating ? (
-                <Loader2 className='animate-spin' size={20} />
-              ) : (
-                <Plus size={20} />
-              )}
-              새 이력서 만들기
-            </button>
+            <div className='flex items-center gap-3'>
+              <button
+                onClick={() => setIsAIModalOpen(true)}
+                className='flex items-center justify-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-5 py-3 rounded-2xl font-bold transition-all active:scale-95'
+              >
+                <Sparkles size={18} />
+                기존 이력서로 시작하기
+              </button>
+              <button
+                onClick={handleCreateResume}
+                disabled={isCreating}
+                className='flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-bold transition-all shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50'
+              >
+                {isCreating ? (
+                  <Loader2 className='animate-spin' size={20} />
+                ) : (
+                  <Plus size={20} />
+                )}
+                새 이력서 만들기
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -103,13 +157,21 @@ export default function Dashboard() {
             <p className='text-slate-500 mt-2 mb-8'>
               첫 번째 이력서를 만들어 커리어를 관리해보세요!
             </p>
-            <button
-              onClick={handleCreateResume}
-              className='flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-xl shadow-blue-500/20 active:scale-95'
-            >
-              <Plus size={20} />
-              지금 시작하기
-            </button>
+            <div className='flex gap-4'>
+              <button
+                onClick={() => setIsAIModalOpen(true)}
+                className='flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-6 py-4 rounded-2xl font-bold transition-all shadow-sm active:scale-95'
+              >
+                <Sparkles size={20} className='text-purple-600' />
+                AI로 시작하기
+              </button>
+              <button
+                onClick={handleCreateResume}
+                className='flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-bold transition-all shadow-xl shadow-blue-500/20 active:scale-95'
+              >
+                <Plus size={20} />빈 이력서 생성
+              </button>
+            </div>
           </div>
         ) : (
           <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
@@ -173,6 +235,13 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+
+      {/* AI Import Modal */}
+      <AIImportModal
+        isOpen={isAIModalOpen}
+        onClose={() => setIsAIModalOpen(false)}
+        onUpload={handleAIUpload}
+      />
     </div>
   );
 }
