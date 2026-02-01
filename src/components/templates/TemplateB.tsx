@@ -357,6 +357,7 @@ export function TemplateB() {
     workExperiences: renderWorkExperiences,
     projects: renderProjects,
     educations: renderEducations,
+    techStacks: renderTechStacks,
   };
 
   return (
@@ -430,7 +431,6 @@ export function TemplateB() {
       )}
 
       <div className='space-y-16'>
-        {renderTechStacks()}
         {sectionOrder.map((id) => sectionMap[id]?.())}
       </div>
     </div>

@@ -8,12 +8,14 @@ interface ProjectFormProps {
   isExpanded: boolean;
   onToggle: () => void;
   dragHandle?: React.ReactNode;
+  onRemove?: () => void;
 }
 
 export default function ProjectForm({
   isExpanded,
   onToggle,
   dragHandle,
+  onRemove,
 }: ProjectFormProps) {
   const { data, updateProjects } = useResumeStore();
   const { projects } = data;
@@ -52,6 +54,7 @@ export default function ProjectForm({
       isExpanded={isExpanded}
       onToggle={onToggle}
       dragHandle={dragHandle}
+      onRemove={onRemove}
     >
       <div className='space-y-6'>
         {projects.map((project, idx) => (

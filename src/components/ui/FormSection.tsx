@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import React from 'react';
 
 interface FormSectionProps {
@@ -9,6 +9,7 @@ interface FormSectionProps {
   children: React.ReactNode;
   className?: string;
   dragHandle?: React.ReactNode;
+  onRemove?: () => void;
 }
 
 export default function FormSection({
@@ -19,6 +20,7 @@ export default function FormSection({
   children,
   className = '',
   dragHandle,
+  onRemove,
 }: FormSectionProps) {
   return (
     <section
@@ -54,6 +56,24 @@ export default function FormSection({
             }`}
           />
         </div>
+        {onRemove && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation(); // 섹션 토글 방지
+              if (
+                confirm(
+                  '이 섹션을 비활성화하시겠습니까? 입력된 데이터는 유지됩니다.',
+                )
+              ) {
+                onRemove();
+              }
+            }}
+            className='p-2 mr-4 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all active:scale-95'
+            title='섹션 비활성화'
+          >
+            <X size={18} />
+          </button>
+        )}
       </div>
 
       <div

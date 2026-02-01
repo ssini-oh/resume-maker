@@ -8,12 +8,14 @@ interface ExperienceFormProps {
   isExpanded: boolean;
   onToggle: () => void;
   dragHandle?: React.ReactNode;
+  onRemove?: () => void;
 }
 
 export default function ExperienceForm({
   isExpanded,
   onToggle,
   dragHandle,
+  onRemove,
 }: ExperienceFormProps) {
   const { data, updateWorkExperiences } = useResumeStore();
   const { workExperiences } = data;
@@ -50,6 +52,7 @@ export default function ExperienceForm({
       isExpanded={isExpanded}
       onToggle={onToggle}
       dragHandle={dragHandle}
+      onRemove={onRemove}
     >
       <div className='space-y-6'>
         {workExperiences.map((exp, idx) => (

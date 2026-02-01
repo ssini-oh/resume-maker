@@ -89,7 +89,7 @@ export const EMPTY_RESUME_DATA: ResumeData = {
   projects: [],
   workExperiences: [],
   educations: [],
-  sectionOrder: ['workExperiences', 'projects', 'educations'],
+  sectionOrder: [], // 기본적으로 선택 섹션은 모두 풀(Pool)에 위치하도록 비워둠
 };
 
 // 예시 데이터 (Dummy Data)
@@ -264,7 +264,7 @@ export const DUMMY_RESUME_DATA: ResumeData = {
         '자료구조, 운영체제, 네트워크 등 CS 전공 지식을 탄탄히 다졌습니다.\n알고리즘 소모임 회장으로 활동하며 교내 알고리즘 대회 대상을 수상했습니다.',
     },
   ],
-  sectionOrder: ['workExperiences', 'projects', 'educations'],
+  sectionOrder: ['techStacks', 'workExperiences', 'projects', 'educations'],
 };
 
 interface ResumeStore {
@@ -284,6 +284,8 @@ interface ResumeStore {
   setTemplateType: (type: 'A' | 'B') => void;
   setData: (data: ResumeData) => void;
   fillWithDummyData: () => void;
+  addSection: (sectionId: string) => void;
+  removeSection: (sectionId: string) => void;
 
   // Supabase Actions
   fetchAllResumes: () => Promise<void>;
@@ -329,6 +331,23 @@ export const useResumeStore = create<ResumeStore>((set, get) => ({
   updateSectionOrder: (sectionOrder: string[]) =>
     set((state: ResumeStore) => ({
       data: { ...state.data, sectionOrder },
+    })),
+  addSection: (sectionId: string) =>
+    set((state: ResumeStore) => {
+      if (state.data.sectionOrder.includes(sectionId)) return state;
+      return {
+        data: {
+          ...state.data,
+          sectionOrder: [...state.data.sectionOrder, sectionId],
+        },
+      };
+    }),
+  removeSection: (sectionId: string) =>
+    set((state: ResumeStore) => ({
+      data: {
+        ...state.data,
+        sectionOrder: state.data.sectionOrder.filter((id) => id !== sectionId),
+      },
     })),
   setTemplateType: (templateType: 'A' | 'B') => set({ templateType }),
 
