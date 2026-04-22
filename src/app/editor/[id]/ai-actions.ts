@@ -18,7 +18,7 @@ export async function analyzeResumeWithAI(formData: FormData) {
     const mimeType = file.type;
 
     const model = genAI.getGenerativeModel({
-      model: 'gemini-3.1-flash-lite-preview',
+      model: 'gemini-flash-latest',
       generationConfig: {
         responseMimeType: 'application/json',
       },
@@ -125,7 +125,7 @@ export async function analyzeResumeWithAI(formData: FormData) {
 export async function enhanceResumeWithAI(currentData: ResumeData) {
   try {
     const model = genAI.getGenerativeModel({
-      model: 'gemini-3.1-flash-lite-preview',
+      model: 'gemini-flash-latest',
       generationConfig: {
         responseMimeType: 'application/json',
       },
