@@ -353,7 +353,7 @@ export default function EditorPage() {
         </div>
 
         {/* Hidden Preview for PDF Export (Uses original scale) */}
-        <div className='fixed left-[-9999px] top-0 print-container'>
+        <div className='fixed left-[-9999px] top-0 print-container' style={{ width: '800px' }}>
           <ResumePreview showBackground={false} contentId='resume-print' />
         </div>
       </div>
