@@ -173,13 +173,3 @@ Gemini API의 비결정적 응답 구조 문제를 **프롬프트 스키마 명�
 ### dnd-kit Hydration Mismatch 해결
 Next.js SSR 환경에서 dnd-kit SortableContext의 Hydration 불일치 에러를,  
 관련 컴포넌트를 `'use client'` 클라이언트 컴포넌트로 분리해 해결했습니다.
-
----
-
-## 👤 개발자
-
-**오누리 (ssini-oh)**  
-풀스택 1인 개발 | 기획 · 디자인 · 개발 · 배포 전담
-
-- GitHub: [@ssini-oh](https://github.com/ssini-oh)
-- Email: ohnuri97@gmail.com
