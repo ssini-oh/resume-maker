@@ -63,7 +63,43 @@ body {
 }
 
 @media print {
-  .no-print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  /* 화면의 모든 요소 숨기기 */
+  body * {
+    visibility: hidden;
+  }
+
+  /* 프린트 전용 컨테이너와 내부 요소만 표시 */
+  .print-container,
+  .print-container * {
+    visibility: visible;
+  }
+
+  /* 프린트 컨테이너를 페이지 원점에 배치 */
+  .print-container {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+  }
+
+  /* 편집 UI 요소 완전 숨김 */
+  .no-print,
+  .no-print * {
+    visibility: hidden !important;
     display: none !important;
   }
 }

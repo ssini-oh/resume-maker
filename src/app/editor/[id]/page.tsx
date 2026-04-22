@@ -20,7 +20,6 @@ import {
 } from 'lucide-react';
 import { analyzeResumeWithAI, enhanceResumeWithAI } from './ai-actions';
 import EnhancementModal from '@/components/modals/EnhancementModal';
-import { exportElementToPdf } from '@/utils/pdfUtils';
 import { signOut } from '../../login/actions';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -104,9 +103,8 @@ export default function EditorPage() {
     };
   }, [data, debouncedSave]);
 
-  const handleDownload = async () => {
-    const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
-    await exportElementToPdf('resume-print', fileName);
+  const handleDownload = () => {
+    window.print();
   };
 
   const handleEnhanceResume = async () => {
@@ -352,9 +350,9 @@ export default function EditorPage() {
           </div>
         </div>
 
-        {/* Hidden Preview for PDF Export (Uses original scale) */}
-        <div className='fixed left-[-9999px] top-0 print-container' style={{ width: '800px' }}>
-          <ResumePreview showBackground={false} contentId='resume-print' />
+        {/* Hidden Preview for PDF Export */}
+        <div className='fixed left-[-9999px] top-0 print-container' style={{ width: '210mm' }}>
+          <ResumePreview showBackground={false} />
         </div>
       </div>
 
