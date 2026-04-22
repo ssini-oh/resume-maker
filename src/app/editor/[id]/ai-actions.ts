@@ -139,7 +139,7 @@ export async function enhanceResumeWithAI(currentData: ResumeData) {
       1.  **Numeric Results (수치 기반 성과)**: 모호한 표현을 피하고, 구체적인 수치(%, 원, 배수, 시간 단축 등)를 포함하여 성과를 명시해 주세요. 만약 구체적 수치가 없다면, 가장 그럴듯한 맥락을 추론하여 작성하되 사용자가 수정할 수 있음을 염두에 두세요.
       2.  **STAR Method**: 트러블슈팅 및 주요 경험 서술 시 Situation-Task-Action-Result 구조를 명확히 하여 문제 해결 능력을 돋보이게 하세요.
       3.  **ATS Optimization**: ${currentData.personalInfo.role || '개발자'} 직무에 맞는 최신 기술 키워드와 액션 동사를 문맥에 자연스럽게 배치하세요.
-      4.  **Conciseness & Professional Tone**: 문체는 간결하고 힘 있는 "개조식(~함, ~음, ~달성)"으로 통일하세요. "열심히 했습니다"와 같은 수동적인 표현은 "주도적으로 수행하여 ~성과를 달성함"과 같이 능동적으로 바꾸세요.
+      4.  **Conciseness & Professional Tone**: 경력·프로젝트 설명은 간결하고 힘 있는 "개조식(~함, ~음, ~달성)"으로 통일하세요. "열심히 했습니다"와 같은 수동적인 표현은 "주도적으로 수행하여 ~성과를 달성함"과 같이 능동적으로 바꾸세요.
 
       **입력 데이터:**
       ${JSON.stringify(currentData, null, 2)}
@@ -148,7 +148,7 @@ export async function enhanceResumeWithAI(currentData: ResumeData) {
       - 입력된 데이터 구조(JSON)를 그대로 유지하세요.
       - 내용은 한국어로 작성하세요.
       - 모든 ID 값은 변경하지 마세요.
-      - \`personalInfo.summary\`: 3~4줄의 강력한 Elevator Pitch로 재작성하세요.
+      - \`personalInfo.summary\`: 3~4줄의 강력한 Elevator Pitch로 재작성하세요. **반드시 "~습니다" 체(공손체)로 작성하세요. 개조식 절대 금지.**
       - \`workExperiences\` 및 \`projects\`의 설명과 성과를 위 전략에 맞춰 대폭 업그레이드하세요.
     `;
 
