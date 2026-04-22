@@ -5,8 +5,6 @@ import { ResumeData } from '@/store/useResumeStore';
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GENAI_API_KEY || '');
 
-// ... existing analyzeResumeWithAI function ...
-
 export async function analyzeResumeWithAI(formData: FormData) {
   try {
     const file = formData.get('file') as File;
@@ -19,9 +17,8 @@ export async function analyzeResumeWithAI(formData: FormData) {
     const base64Data = Buffer.from(buffer).toString('base64');
     const mimeType = file.type;
 
-    // Gemini Flash Latest 모델 사용 (Quota limit bypass attempt)
     const model = genAI.getGenerativeModel({
-      model: 'gemini-flash-latest',
+      model: 'gemini-3.1-flash-lite-preview',
       generationConfig: {
         responseMimeType: 'application/json',
       },
@@ -128,7 +125,7 @@ export async function analyzeResumeWithAI(formData: FormData) {
 export async function enhanceResumeWithAI(currentData: ResumeData) {
   try {
     const model = genAI.getGenerativeModel({
-      model: 'gemini-flash-latest',
+      model: 'gemini-3.1-flash-lite-preview',
       generationConfig: {
         responseMimeType: 'application/json',
       },
