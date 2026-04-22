@@ -75,7 +75,9 @@
 - Supabase 기반 사용자 인증 및 데이터 저장
 
 ### 5. PDF 출력
-- `@react-pdf/renderer` 기반 고품질 PDF 생성
+- 브라우저 네이티브 Print API(`window.print()`) 기반 출력
+- 미리보기와 완전히 동일한 레이아웃·폰트로 PDF 저장
+- `@page { size: A4; margin: 0 }` CSS로 용지·여백 고정
 
 ---
 
@@ -92,7 +94,7 @@
 | **Database** | PostgreSQL |
 | **ORM** | Prisma 6 |
 | **AI** | Google Gemini API |
-| **PDF** | @react-pdf/renderer |
+| **PDF** | 브라우저 네이티브 Print API |
 | **Deploy** | Vercel |
 
 ---
