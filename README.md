@@ -31,6 +31,14 @@
     <td><img src=".github/images/dashboard.png" width="480"/></td>
     <td><img src=".github/images/editor.png" width="480"/></td>
   </tr>
+  <tr>
+    <td align="center"><b>예시 데이터 + 실시간 미리보기</b></td>
+    <td align="center"><b>PDF 전체 화면 미리보기</b></td>
+  </tr>
+  <tr>
+    <td><img src=".github/images/editor-preview.png" width="480"/></td>
+    <td><img src=".github/images/pdf-preview.png" width="480"/></td>
+  </tr>
 </table>
 
 ---
