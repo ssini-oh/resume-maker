@@ -32,8 +32,8 @@ export async function signup(formData: FormData) {
   const password = formData.get('password') as string;
   const secretCode = formData.get('secretCode') as string;
 
-  // 관리자 전용 비밀 코드 확인
-  if (secretCode !== process.env.NEXT_PUBLIC_SIGNUP_SECRET_CODE) {
+  // 관리자 전용 비밀 코드 확인 (서버 전용 환경변수 사용)
+  if (secretCode !== process.env.SIGNUP_SECRET_CODE) {
     return { error: '관리자 비밀 코드가 일치하지 않습니다.' };
   }
 
