@@ -23,6 +23,14 @@
     <td><img src=".github/images/login.png" width="480"/></td>
     <td><img src=".github/images/signup.png" width="480"/></td>
   </tr>
+  <tr>
+    <td align="center"><b>대시보드</b></td>
+    <td align="center"><b>이력서 에디터</b></td>
+  </tr>
+  <tr>
+    <td><img src=".github/images/dashboard.png" width="480"/></td>
+    <td><img src=".github/images/editor.png" width="480"/></td>
+  </tr>
 </table>
 
 ---
