@@ -106,7 +106,7 @@ export default function EditorPage() {
 
   const handleDownload = async () => {
     const fileName = `이력서_${data.personalInfo.name || 'resume'}`;
-    await exportElementToPdf('resume-content', fileName);
+    await exportElementToPdf('resume-print', fileName);
   };
 
   const handleEnhanceResume = async () => {
@@ -354,7 +354,7 @@ export default function EditorPage() {
 
         {/* Hidden Preview for PDF Export (Uses original scale) */}
         <div className='fixed left-[-9999px] top-0 print-container'>
-          <ResumePreview showBackground={true} />
+          <ResumePreview showBackground={false} contentId='resume-print' />
         </div>
       </div>
 

@@ -11,7 +11,11 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 
-export function TemplateB() {
+interface TemplateBProps {
+  id?: string;
+}
+
+export function TemplateB({ id = 'resume-content' }: TemplateBProps) {
   const { data } = useResumeStore();
   const {
     personalInfo,
@@ -362,7 +366,7 @@ export function TemplateB() {
 
   return (
     <div
-      id='resume-content'
+      id={id}
       className='max-w-5xl mx-auto bg-white shadow-xl resume-container p-16 min-h-[1100px] text-[#334155]'
     >
       {/* Premium Header */}
