@@ -18,18 +18,30 @@ export const exportElementToPdf = async (
     await document.fonts.ready;
 
     const canvas = await html2canvas(element, {
-      scale: 2, // 고해상도
+      scale: 2,
       useCORS: true,
       logging: false,
       backgroundColor: '#ffffff',
       allowTaint: true,
       scrollX: 0,
       scrollY: 0,
-      windowWidth: 800, // 고정된 너비로 캡처
+      windowWidth: 800,
       onclone: (clonedDoc) => {
-        // 클론된 요소에서 렌더링에 방해되는 요소 보정 (필요시)
-        const badges = clonedDoc.querySelectorAll('.resume-container span');
-        badges.forEach((badge) => {
+        // html2canvas는 @media print를 무시하므로 직접 숨김 처리
+        clonedDoc.querySelectorAll('.no-print').forEach((el) => {
+          (el as HTMLElement).style.display = 'none';
+        });
+
+        // fixed 포지션 컨테이너를 클론에서 정상 위치로 보정
+        clonedDoc.querySelectorAll('.print-container').forEach((el) => {
+          const container = el as HTMLElement;
+          container.style.position = 'absolute';
+          container.style.left = '0';
+          container.style.top = '0';
+        });
+
+        // 스팬 인라인 블록 보정
+        clonedDoc.querySelectorAll('.resume-container span').forEach((badge) => {
           (badge as HTMLElement).style.display = 'inline-block';
         });
       },
